@@ -14,7 +14,8 @@ window.currentBall   = localStorage.getItem("iconCurrentBall")   || "player_ball
 window.currentWave   = localStorage.getItem("iconCurrentWave")   || "dart_01";
 window.currentSpider = localStorage.getItem("iconCurrentSpider") || "spider_07";
 window.currentBird   = localStorage.getItem("iconCurrentBird")   || "bird_01";
-window.currentSwing = localStorage.getItem("iconCurrentSwing") || "swing_01";
+window.currentSwing  = localStorage.getItem("iconCurrentSwing")  || "swing_01";
+window.currentRobot  = localStorage.getItem("iconCurrentRobot")  || "robot_04";
 const readIconEffectID = (key, max) => {
   const value = Number(localStorage.getItem(key));
   return Number.isInteger(value) && value >= 1 && value <= max ? value : 1;
