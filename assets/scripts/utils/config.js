@@ -12,10 +12,10 @@ window.currentPlayer = localStorage.getItem("iconCurrentPlayer") || "player_296"
 window.currentShip   = localStorage.getItem("iconCurrentShip")   || "ship_01";
 window.currentBall   = localStorage.getItem("iconCurrentBall")   || "player_ball_01";
 window.currentWave   = localStorage.getItem("iconCurrentWave")   || "dart_01";
-window.currentSpider = localStorage.getItem("iconCurrentSpider") || "spider_07";
+window.currentSpider = localStorage.getItem("iconCurrentSpider") || "spider_03";
 window.currentBird   = localStorage.getItem("iconCurrentBird")   || "bird_01";
 window.currentSwing  = localStorage.getItem("iconCurrentSwing")  || "swing_01";
-window.currentRobot  = localStorage.getItem("iconCurrentRobot")  || "robot_04";
+window.currentRobot  = localStorage.getItem("iconCurrentRobot")  || "robot_11";
 const readIconEffectID = (key, max) => {
   const value = Number(localStorage.getItem(key));
   return Number.isInteger(value) && value >= 1 && value <= max ? value : 1;
@@ -26,7 +26,7 @@ window.currentDeathEffect = readIconEffectID("iconCurrentDeathEffect", 20);
 window.iconExplode = localStorage.getItem("iconExplode") !== "false";
 window.iconSlowRobotRun = localStorage.getItem("iconSlowRobotRun") === "true";
 window.iconFastRobotRun = localStorage.getItem("iconFastRobotRun") === "true";
-window.iconFastSpiderRun = localStorage.getItem("iconFastSpiderRun") === "true";
+window.iconFastSpiderRun = localStorage.getItem("iconFastSpiderRun") === "false";
 const iconFireFrameCounts = [0, 0, 9, 10, 6, 16, 5];
 window.iconEffectTextureNames = (kind, id) => {
   const two = String(id).padStart(2, "0");
