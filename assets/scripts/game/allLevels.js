@@ -162,9 +162,9 @@ window.allLevels = [
         ["Creator", "Artist"]
     ],
     [
-        "plat_madnesz",
-        "Plat Madnesz",
-        "level_9292",
+        "the_final_phase",
+        "The Final Phase",
+        "level_65483",
         ["Creator", "Artist"]
     ],
     [
