@@ -409,7 +409,7 @@ function _ensureIconLoaderHooks(scene) {
   });
 }
 function getAllIconBases() {
-  const c = Object.assign({ icon: 485, ship: 169, ball: 119, wave: 96, ufo: 149, robot: 68, spider: 69, swing: 43 }, window.ICON_COUNTS || {});
+  const c = Object.assign({ icon: 486, ship: 169, ball: 119, wave: 96, ufo: 149, robot: 68, spider: 69, swing: 43 }, window.ICON_COUNTS || {});
   const prefixes = { icon: "player", ship: "ship", ball: "player_ball", wave: "dart", ufo: "bird", robot: "robot", spider: "spider", swing: "swing" };
   const seen = new Set(getEquippedIconBases());
   const out = Array.from(seen);
