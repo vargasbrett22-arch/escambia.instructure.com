@@ -100,6 +100,11 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
     this._makeBouncyButton(this._menuNewgroundsBtn, 1, () => {
       this._buildNewgroundsPopup();
     }, () => this._menuActive && !this._newgroundsPopup);
+    this._menuEveryplayBtn = this.add.image(centerX + 422, screenHeight - 90, "GJ_GameSheet03", "GJ_everyplayBtn_001.png").setScrollFactor(0).setDepth(30).setInteractive();
+    this._expandHitArea(this._menuEveryplayBtn, 1);
+    this._makeBouncyButton(this._menuEveryplayBtn, 1, () => {
+      window.open("https://forms.gle/XJEdddC2bo1Efr2N6", "_blank");
+    }, () => this._menuActive);
     this._menuGlitter = this.add.particles(0, 0, "GJ_WebSheet", {
       frame: "square.png",
       speed: 0,
