@@ -2335,7 +2335,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
 
     this._iconOverlay = null;
     const _iconCounts = Object.assign(
-      { icon: 485, ship: 169, ball: 119, wave: 96, ufo: 149, robot: 68, spider: 69, swing: 43 },
+      { icon: 486, ship: 169, ball: 119, wave: 96, ufo: 149, robot: 68, spider: 69, swing: 43 },
       window.ICON_COUNTS || {}
     );
     const _makeIconFrames = (prefix, count) =>
