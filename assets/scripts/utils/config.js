@@ -6,15 +6,15 @@ if (window.mainColor == null) {
 if (window.secondaryColor == null) {
   window.secondaryColor = parseInt(localStorage.getItem("iconSecondaryColor") || "ff0000", 16);
 }
-window.iconGlowColor = parseInt(localStorage.getItem("iconGlowColor") || "7DFF00", 16);
+window.iconGlowColor = parseInt(localStorage.getItem("iconGlowColor") || "7d7dff", 16);
 window.iconGlowEnabled = localStorage.getItem("iconGlowEnabled") === "true";
 window.currentPlayer = localStorage.getItem("iconCurrentPlayer") || "player_296";
-window.currentShip   = localStorage.getItem("iconCurrentShip")   || "ship_01";
-window.currentBall   = localStorage.getItem("iconCurrentBall")   || "player_ball_01";
-window.currentWave   = localStorage.getItem("iconCurrentWave")   || "dart_01";
+window.currentShip   = localStorage.getItem("iconCurrentShip")   || "ship_87";
+window.currentBall   = localStorage.getItem("iconCurrentBall")   || "player_ball_104";
+window.currentWave   = localStorage.getItem("iconCurrentWave")   || "dart_45";
 window.currentSpider = localStorage.getItem("iconCurrentSpider") || "spider_03";
-window.currentBird   = localStorage.getItem("iconCurrentBird")   || "bird_01";
-window.currentSwing  = localStorage.getItem("iconCurrentSwing")  || "swing_01";
+window.currentBird   = localStorage.getItem("iconCurrentBird")   || "bird_74";
+window.currentSwing  = localStorage.getItem("iconCurrentSwing")  || "swing_07";
 window.currentRobot  = localStorage.getItem("iconCurrentRobot")  || "robot_11";
 const readIconEffectID = (key, max) => {
   const value = Number(localStorage.getItem(key));
@@ -170,7 +170,7 @@ const fs = 1000;
 const gs = 1001;
 
 
-window.ICON_COUNTS = { icon: 485, ship: 169, ball: 119, wave: 96, ufo: 149, robot: 68, spider: 69, swing: 43 };
+window.ICON_COUNTS = { icon: 486, ship: 169, ball: 119, wave: 96, ufo: 149, robot: 68, spider: 69, swing: 43 };
 
 const ICON_BASE_RE = /^((?:player_ball|player|ship|dart|bird|spider|robot|swing)_\d{2,3})(?:_.*)?_001\.png$/;
 window._iconAtlasFailed  = window._iconAtlasFailed  || new Set();
