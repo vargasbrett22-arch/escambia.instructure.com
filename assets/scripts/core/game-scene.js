@@ -975,7 +975,7 @@ class GameScene extends UIScene {
     const seenUpdateVersion = localStorage.getItem("gd_yayy_update_notice_version");
     if (seenUpdateVersion !== updateNoticeVersion) {
       localStorage.setItem("gd_yayy_update_notice_version", updateNoticeVersion);
-      const updateNotice = this.add.bitmapText(screenWidth / 2, -40, "goldFont", "yayy update", 42)
+      const updateNotice = this.add.bitmapText(screenWidth / 2, -40, "goldFont", "sonion ring!!", 42)
          .setOrigin(0.5)
           .setScrollFactor(0)
           .setDepth(1100);
@@ -1199,14 +1199,14 @@ class GameScene extends UIScene {
         startPosSwitcher: false,
         smartStartPos: false,
         startPosOpacity: 1,
-        progressBar: false,
+        progressBar: true,
         hitboxTrail: false,
-        showFPS: false,
+        showFPS: true,
         hidePauseBtn: false,
         hidePracticeUI: false,
         forcePlatformer: false,
         solidWaveTrail: false,
-        noclipAccuracy: false,
+        noclipAccuracy: true,
         hitboxesOnDeath: false,
         createObjectIds: false,
         showObjectIds: false,
