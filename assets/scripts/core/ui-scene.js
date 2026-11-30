@@ -100,11 +100,23 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
     this._makeBouncyButton(this._menuNewgroundsBtn, 1, () => {
       this._buildNewgroundsPopup();
     }, () => this._menuActive && !this._newgroundsPopup);
-    this._menuEveryplayBtn = this.add.image(centerX + 422, screenHeight - 90, "GJ_GameSheet03", "GJ_everyplayBtn_001.png").setScrollFactor(0).setDepth(30).setInteractive();
-    this._expandHitArea(this._menuEveryplayBtn, 1);
+    this._menuEveryplayBtn = this.add.image(centerX + 422, screenHeight - 90, "GJ_GameSheet03", "GJ_everyplayBtn_001.png").setScrollFactor(0).setDepth(30);
+    this._menuEveryplayBtn.setVisible(false);
     this._makeBouncyButton(this._menuEveryplayBtn, 1, () => {
       window.open("https://forms.gle/XJEdddC2bo1Efr2N6", "_blank");
     }, () => this._menuActive);
+    this.events.on("update", () => {
+      const showEveryplay = !!this._menuActive;
+      if (this._menuEveryplayBtn && this._menuEveryplayBtn.visible !== showEveryplay) {
+        this._menuEveryplayBtn.setVisible(showEveryplay);
+        if (showEveryplay) {
+          this._menuEveryplayBtn.setInteractive();
+          this._expandHitArea(this._menuEveryplayBtn, 1);
+        } else {
+          this._menuEveryplayBtn.disableInteractive();
+        }
+      }
+    });
     this._menuGlitter = this.add.particles(0, 0, "GJ_WebSheet", {
       frame: "square.png",
       speed: 0,
