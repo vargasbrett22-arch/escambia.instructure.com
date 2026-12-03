@@ -246,7 +246,7 @@ class BootScene extends Phaser.Scene {
     const sliderOriginY = cy + 110;
     let sliderFill = null
 
-    this.load.image("game_bg_01", "assets/game-sprites/game-bg/game_bg_01_001-hd.png");
+    this.load.image("game_bg_01", "assets/game-sprites/game-bg/game_bg_02_001-hd.png");
     this.load.image("sliderBar", "assets/ui-graphics/sprites/sliderBar.png");
     this.load.image("sliderBar2", "assets/ui-graphics/sprites/sliderBar2.png");
     this.load.image("GJ_MenuBeta", "assets/ui-graphics/sprites/GJ_MenuBeta.png");
