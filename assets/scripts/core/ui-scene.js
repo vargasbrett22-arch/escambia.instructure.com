@@ -6174,7 +6174,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
     const bg = this.add.nineslice(0, 0, "GJ_square02", null, W, H, corner, corner, corner, corner).setOrigin(0.5);
     const icon = this.add.image(-W / 2 + 60, -2, "GJ_GameSheet03", "exMark_001.png");
     icon.setScale(80 / Math.max(icon.width, icon.height));
-    const title = this.add.bitmapText(-105, -26, "goldFont", "Server Error", 30).setOrigin(0, 0.5);
+    const title = this.add.bitmapText(-105, -26, "bigFont", "Server Error", 30).setOrigin(0, 0.5);
     const body = this.add.text(-105, 14, message || "sonion were in school it wont work.", { // DO YOU UNDERSTAND NOW? DO YOU? DO YOU? STOP MAKING ISSUES ABOUT THE SERVERS NOT WORKING IN THE DISCORD AND GITHUB - SINCERELY, ROOOOOHNANIS
       fontFamily: "Arial",
       fontSize: "18px",
