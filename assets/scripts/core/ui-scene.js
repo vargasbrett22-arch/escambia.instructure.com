@@ -6528,13 +6528,10 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
     this._newsPopup.add(titleText);
     this._newsPages = [
       {
-         date: "dec 278th, tung",
-        title: "LINEWIZE PRINT",
+         date: "dec 2nd,",
+        title: "changed mwnuloop to i want you crying for me",
         notes: [
-          "test",
-          "added html support",
-          "If you believe this site has been incorrectly blocked you can report it to your admin",
-          "ADDING NOTHING IN NEXT UPDATE",
+          "WA WA WA WA",
         ]
       },
       {
