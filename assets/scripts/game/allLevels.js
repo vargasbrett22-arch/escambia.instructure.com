@@ -156,8 +156,8 @@ window.allLevels = [
         ["sirmircowave", "F-777"]
     ],
     [
-        "nuke_powder",
-        "Nuke Powder",
+        "b",
+        "B",
         "level_201391",
         ["Creator", "Artist"]
     ],
