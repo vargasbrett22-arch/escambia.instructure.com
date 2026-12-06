@@ -8,7 +8,7 @@ if (window.secondaryColor == null) {
 }
 window.iconGlowColor = parseInt(localStorage.getItem("iconGlowColor") || "7d7dff", 16);
 window.iconGlowEnabled = localStorage.getItem("iconGlowEnabled") === "true";
-window.currentPlayer = localStorage.getItem("iconCurrentPlayer") || "player_296";
+window.currentPlayer = localStorage.getItem("iconCurrentPlayer") || "player_486";
 window.currentShip   = localStorage.getItem("iconCurrentShip")   || "ship_87";
 window.currentBall   = localStorage.getItem("iconCurrentBall")   || "player_ball_104";
 window.currentWave   = localStorage.getItem("iconCurrentWave")   || "dart_45";
