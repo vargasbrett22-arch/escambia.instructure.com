@@ -4335,7 +4335,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
       const collectedCoins = Number(window._totalsecretcoins) || 0;
       const levellocked = requiredCoins > collectedCoins;
       const levelDifficultyMap = {
-        "level_1": "diffIcon_01_btn_001",
+        "level_1": "difficulty_auto_btn_001",
         "level_2": "diffIcon_01_btn_001",
         "level_3": "diffIcon_02_btn_001",
         "level_4": "diffIcon_02_btn_001",
