@@ -381,6 +381,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
         "difficulty_09_btn2_001.png": { w: 74, h: 88, rotated: false },
         "difficulty_10_btn2_001.png": { w: 80, h: 91, rotated: false },
         "difficulty_auto_btn_001.png": { w: 60, h: 85, rotated: false },
+        "gj_githubIcon_001.png":{ w: 61, h: 60, rotated: false},
       };
       const diffIdx = Math.min(_diffFrames.length - 1, Math.max(0, lvl.difficulty || 0));
       const _diffMeta = _diffSizes[_diffFrames[diffIdx]];
@@ -4335,7 +4336,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
       const collectedCoins = Number(window._totalsecretcoins) || 0;
       const levellocked = requiredCoins > collectedCoins;
       const levelDifficultyMap = {
-        "level_1": "difficulty_auto_btn_001",
+        "level_1": "gj_githubIcon_001",
         "level_2": "diffIcon_01_btn_001",
         "level_3": "diffIcon_02_btn_001",
         "level_4": "diffIcon_02_btn_001",
