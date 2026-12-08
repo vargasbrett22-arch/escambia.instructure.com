@@ -4038,6 +4038,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
       "level_14": 0,
       "level_18": 0,
       "level_20": 0,
+      "level_3434671": 100,
     };
     const getLevelCoinRequirement = (levelId) => levelCoinRequirements[levelId] || 0;
     const fadeIn = this.add.graphics().setScrollFactor(0).setDepth(200);
