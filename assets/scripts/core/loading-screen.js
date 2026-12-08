@@ -172,6 +172,14 @@ class BootScene extends Phaser.Scene {
     const LOADING_MESSAGES = [
       "hey chatgpt give me a good quote",
       "i guess bro",
+      "i got banned from geometry dash",
+      "also try geometry dash the dexlue",
+      "i modded this game",
+      "abcdefghijklmnopqrstuvwxyz",
+      "escambia.instrcture.com",
+      "so i did a thing",
+      "iam a profession prgrammer",
+      "use control shirt m to toggle the tab key",
     ];
     const sliderOriginX = cx - 105;
     const sliderOriginY = cy + 110;
