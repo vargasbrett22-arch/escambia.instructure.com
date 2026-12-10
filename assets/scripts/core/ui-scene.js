@@ -6529,8 +6529,8 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
     this._newsPopup.add(titleText);
     this._newsPages = [
       {
-         date: "dec 2nd,",
-        title: "changed mwnuloop to i want you crying for me",
+         date: "??, ??",
+        title: "menu loop is now menu loop forgive me jackson",
         notes: [
           "WA WA WA WA",
         ]
