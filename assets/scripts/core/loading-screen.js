@@ -180,6 +180,7 @@ class BootScene extends Phaser.Scene {
       "so i did a thing",
       "iam a profession prgrammer",
       "use control shirt m to toggle the tab key",
+      "iam not gonna play web dashers if you keep adding stuff we dont need jackson 2026",
     ];
     const sliderOriginX = cx - 105;
     const sliderOriginY = cy + 110;
