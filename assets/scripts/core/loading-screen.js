@@ -170,17 +170,7 @@ class BootScene extends Phaser.Scene {
     const cy = H / 2;
 
     const LOADING_MESSAGES = [
-      "hey chatgpt give me a good quote",
-      "i guess bro",
-      "i got banned from geometry dash",
-      "also try geometry dash the dexlue",
-      "i modded this game",
-      "abcdefghijklmnopqrstuvwxyz",
-      "escambia.instrcture.com",
-      "so i did a thing",
-      "iam a profession prgrammer",
-      "use control shirt m to toggle the tab key",
-      "iam not gonna play web dashers if you keep adding stuff we dont need jackson 2026",
+      "tung tung sahere",
     ];
     const sliderOriginX = cx - 105;
     const sliderOriginY = cy + 110;
@@ -348,6 +338,18 @@ class BootScene extends Phaser.Scene {
 
           localStorage.setItem('webdash_assets_loaded', 'true');
           localStorage.setItem('webdash_last_load_time', Date.now().toString());
+
+          // Show the custom Ad Chest image on the loading screen.
+          const chestFrame = "GJ_adChestBtn_001.png";
+          if (this.textures.exists("GJ_GameSheet03") &&
+              this.textures.get("GJ_GameSheet03").has(chestFrame)) {
+            this.add.image(cx, cy + 255, "GJ_GameSheet03", chestFrame)
+              .setOrigin(0.5)
+              .setScale(0.65);
+          } else {
+            console.warn("Custom loading image frame not found:", chestFrame);
+          }
+
           this.scene.start("GameScene");
         });
       });
