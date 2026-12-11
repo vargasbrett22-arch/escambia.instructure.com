@@ -170,6 +170,17 @@ class BootScene extends Phaser.Scene {
     const cy = H / 2;
 
     const LOADING_MESSAGES = [
+      "hey chatgpt give me a good quote",
+      "i guess bro",
+      "i got banned from geometry dash",
+      "also try geometry dash the dexlue",
+      "i modded this game",
+      "abcdefghijklmnopqrstuvwxyz",
+      "escambia.instrcture.com",
+      "so i did a thing",
+      "iam a profession prgrammer",
+      "use control shirt m to toggle the tab key",
+      "iam not gonna play web dashers if you keep adding stuff we dont need jackson 2026",
       "tung tung sahere",
     ];
     const sliderOriginX = cx - 105;
@@ -201,7 +212,7 @@ class BootScene extends Phaser.Scene {
         loadFont(this, "goldFont", goldFontData);
       }
       const msg = LOADING_MESSAGES[Math.floor(Math.random() * LOADING_MESSAGES.length)];
-      this.add.bitmapText(cx, cy + 187, "goldFont", msg, 30).setOrigin(0.5);
+      const quoteText = this.add.bitmapText(cx, cy + 187, "goldFont", msg, 30).setOrigin(0.5);
       const robtopLogo = this.add.image(cx, cy - 120, "GJ_LaunchSheet", "RobTopLogoBig_001.png").setOrigin(0.5).setScale(0.8);
       const gjLogo = this.add.image(cx, cy, "GJ_WebSheet", "GJ_logo_001.png").setOrigin(0.5).setScale(1.1);
       const Logo = this.add.image(W - 123, 610, "Phaserlogo").setScale(0.115).setInteractive();
@@ -339,18 +350,23 @@ class BootScene extends Phaser.Scene {
           localStorage.setItem('webdash_assets_loaded', 'true');
           localStorage.setItem('webdash_last_load_time', Date.now().toString());
 
-          // Show the custom Ad Chest image on the loading screen.
-          const chestFrame = "GJ_adChestBtn_001.png";
-          if (this.textures.exists("GJ_GameSheet03") &&
-              this.textures.get("GJ_GameSheet03").has(chestFrame)) {
-            this.add.image(cx, cy + 255, "GJ_GameSheet03", chestFrame)
-              .setOrigin(0.5)
-              .setScale(0.65);
-          } else {
-            console.warn("Custom loading image frame not found:", chestFrame);
+          // Show the chest sprite inline beside this quote when it is selected.
+          if (msg === "tung tung sahere" &&
+              this.textures.exists("GJ_GameSheet03") &&
+              this.textures.get("GJ_GameSheet03").has("GJ_adChestBtn_001.png")) {
+            const quoteBounds = quoteText.getBounds();
+            this.add.image(
+              quoteBounds.right + 20,
+              cy + 187,
+              "GJ_GameSheet03",
+              "GJ_adChestBtn_001.png"
+            ).setOrigin(0.5).setDisplaySize(34, 34);
           }
 
-          this.scene.start("GameScene");
+          // Leave the loading quote visible before switching to the game.
+          this.time.delayedCall(1200, () => {
+            this.scene.start("GameScene");
+          });
         });
       });
 
