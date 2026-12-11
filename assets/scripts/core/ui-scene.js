@@ -382,6 +382,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
         "difficulty_10_btn2_001.png": { w: 80, h: 91, rotated: false },
         "difficulty_auto_btn_001.png": { w: 60, h: 85, rotated: false },
         "gj_githubIcon_001.png":{ w: 61, h: 60, rotated: false},
+        "GJ_adChestBtn_001.png":{ w:111, h: 128, rotated: false},
       };
       const diffIdx = Math.min(_diffFrames.length - 1, Math.max(0, lvl.difficulty || 0));
       const _diffMeta = _diffSizes[_diffFrames[diffIdx]];
@@ -4366,7 +4367,8 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
         "level_116489424": "diffIcon_00_btn_001",
         "level_4284013": "diffIcon_06_btn_001",
         "level_56199846": "diffIcon_04_btn_001",
-        "level_23": "diffIcon_10_btn_001"
+        "level_23": "diffIcon_10_btn_001",
+        "level_3434671": "GJ_adChestBtn_001",
       };
       const diffIconKey = levelDifficultyMap[levelId] || "diffIcon_05_btn_001";
       const diffFrame = diffIconKey + ".png";
