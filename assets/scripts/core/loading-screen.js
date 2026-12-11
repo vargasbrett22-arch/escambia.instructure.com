@@ -195,6 +195,7 @@ class BootScene extends Phaser.Scene {
     this.load.image("gravityLine_001", "assets/ui-graphics/sprites/gravityLine_001.png");
     this.load.atlas("GJ_WebSheet", "assets/ui-graphics/sheets/GJ_WebSheet.png", "assets/ui-graphics/sheets/GJ_WebSheet.json");
     this.load.atlas("GJ_LaunchSheet", "assets/ui-graphics/sheets/GJ_LaunchSheet.png", "assets/ui-graphics/sheets/GJ_LaunchSheet.json");
+    this.load.atlas("GJ_GameSheet03", "assets/ui-graphics/sheets/GJ_GameSheet03.png", "assets/ui-graphics/sheets/GJ_GameSheet03.json");
     this.load.image("goldFont", "assets/fonts/goldFont.png");
     this.load.text("goldFontFnt", "assets/fonts/goldFont.fnt");
     
@@ -213,6 +214,13 @@ class BootScene extends Phaser.Scene {
       }
       const msg = LOADING_MESSAGES[Math.floor(Math.random() * LOADING_MESSAGES.length)];
       const quoteText = this.add.bitmapText(cx, cy + 187, "goldFont", msg, 30).setOrigin(0.5);
+      if (msg === "tung tung sahere" &&
+          this.textures.exists("GJ_GameSheet03") &&
+          this.textures.get("GJ_GameSheet03").has("GJ_adChestBtn_001.png")) {
+        const quoteBounds = quoteText.getBounds();
+        this.add.image(quoteBounds.right + 20, cy + 187, "GJ_GameSheet03", "GJ_adChestBtn_001.png")
+          .setOrigin(0.5).setDisplaySize(34, 34);
+      }
       const robtopLogo = this.add.image(cx, cy - 120, "GJ_LaunchSheet", "RobTopLogoBig_001.png").setOrigin(0.5).setScale(0.8);
       const gjLogo = this.add.image(cx, cy, "GJ_WebSheet", "GJ_logo_001.png").setOrigin(0.5).setScale(1.1);
       const Logo = this.add.image(W - 123, 610, "Phaserlogo").setScale(0.115).setInteractive();
@@ -241,7 +249,6 @@ class BootScene extends Phaser.Scene {
       this.load.atlas("GJ_GameSheet", "assets/ui-graphics/sheets/GJ_GameSheet.png", "assets/ui-graphics/sheets/GJ_GameSheet.json");
       this.load.atlas("GJ_GameSheet02", "assets/ui-graphics/sheets/GJ_GameSheet02.png", "assets/ui-graphics/sheets/GJ_GameSheet02.json");
       this.load.atlas("SecretSheet", "assets/ui-graphics/sheets/SecretSheet.png", "assets/ui-graphics/sheets/SecretSheet.json");
-      this.load.atlas("GJ_GameSheet03", "assets/ui-graphics/sheets/GJ_GameSheet03.png", "assets/ui-graphics/sheets/GJ_GameSheet03.json");
       this.load.atlas("GJ_GameSheet04", "assets/ui-graphics/sheets/GJ_GameSheet04.png", "assets/ui-graphics/sheets/GJ_GameSheet04.json");
       this.load.atlas("GJ_EditorSheet01", "assets/ui-graphics/sheets/GJ_EditorSheet01.png", "assets/ui-graphics/sheets/GJ_EditorSheet01.json");
       this.load.atlas("GJ_GameSheetEditor", "assets/ui-graphics/sheets/GJ_GameSheetEditor.png", "assets/ui-graphics/sheets/GJ_GameSheetEditor.json");
@@ -350,23 +357,7 @@ class BootScene extends Phaser.Scene {
           localStorage.setItem('webdash_assets_loaded', 'true');
           localStorage.setItem('webdash_last_load_time', Date.now().toString());
 
-          // Show the chest sprite inline beside this quote when it is selected.
-          if (msg === "tung tung sahere" &&
-              this.textures.exists("GJ_GameSheet03") &&
-              this.textures.get("GJ_GameSheet03").has("GJ_adChestBtn_001.png")) {
-            const quoteBounds = quoteText.getBounds();
-            this.add.image(
-              quoteBounds.right + 20,
-              cy + 187,
-              "GJ_GameSheet03",
-              "GJ_adChestBtn_001.png"
-            ).setOrigin(0.5).setDisplaySize(34, 34);
-          }
-
-          // Leave the loading quote visible before switching to the game.
-          this.time.delayedCall(1200, () => {
-            this.scene.start("GameScene");
-          });
+          this.scene.start("GameScene");
         });
       });
 
