@@ -8,14 +8,14 @@ if (window.secondaryColor == null) {
 }
 window.iconGlowColor = parseInt(localStorage.getItem("iconGlowColor") || "7d7dff", 16);
 window.iconGlowEnabled = localStorage.getItem("iconGlowEnabled") === "true";
-window.currentPlayer = localStorage.getItem("iconCurrentPlayer") || "player_107";
-window.currentShip   = localStorage.getItem("iconCurrentShip")   || "ship_87";
-window.currentBall   = localStorage.getItem("iconCurrentBall")   || "player_ball_104";
-window.currentWave   = localStorage.getItem("iconCurrentWave")   || "dart_45";
+window.currentPlayer = localStorage.getItem("iconCurrentPlayer") || "player_23";
+window.currentShip   = localStorage.getItem("iconCurrentShip")   || "ship_15";
+window.currentBall   = localStorage.getItem("iconCurrentBall")   || "player_ball_91";
+window.currentWave   = localStorage.getItem("iconCurrentWave")   || "dart_17";
 window.currentSpider = localStorage.getItem("iconCurrentSpider") || "spider_03";
 window.currentBird   = localStorage.getItem("iconCurrentBird")   || "bird_74";
-window.currentSwing  = localStorage.getItem("iconCurrentSwing")  || "swing_07";
-window.currentRobot  = localStorage.getItem("iconCurrentRobot")  || "robot_11";
+window.currentSwing  = localStorage.getItem("iconCurrentSwing")  || "swing_32";
+window.currentRobot  = localStorage.getItem("iconCurrentRobot")  || "robot_14";
 const readIconEffectID = (key, max) => {
   const value = Number(localStorage.getItem(key));
   return Number.isInteger(value) && value >= 1 && value <= max ? value : 1;
