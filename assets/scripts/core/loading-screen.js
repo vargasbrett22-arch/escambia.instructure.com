@@ -218,8 +218,10 @@ class BootScene extends Phaser.Scene {
           this.textures.exists("GJ_GameSheet03") &&
           this.textures.get("GJ_GameSheet03").has("GJ_adChestBtn_001.png")) {
         const quoteBounds = quoteText.getBounds();
-        this.add.image(quoteBounds.right + 20, cy + 187, "GJ_GameSheet03", "GJ_adChestBtn_001.png")
-          .setOrigin(0.5).setDisplaySize(34, 34);
+        const chest = this.add.image(quoteBounds.right + 20, cy + 187, "GJ_GameSheet03", "GJ_adChestBtn_001.png")
+          .setOrigin(0.5);
+        // keep the sprite's real proportions (no squashing): size by height only
+        chest.setScale(34 / chest.height);
       }
       const robtopLogo = this.add.image(cx, cy - 120, "GJ_LaunchSheet", "RobTopLogoBig_001.png").setOrigin(0.5).setScale(0.8);
       const gjLogo = this.add.image(cx, cy, "GJ_WebSheet", "GJ_logo_001.png").setOrigin(0.5).setScale(1.1);
