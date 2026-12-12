@@ -168,9 +168,9 @@ window.allLevels = [
         ["Creator", "Artist"]
     ],
     [
-        "chicken_nugget",
-        "Chicken Nugget",
-        "level_3434671",
+        "stopping_67_now",
+        "Stopping 67 Now",
+        "level_3420",
         ["sirmircowave", "CREO"]
     ],
     [
