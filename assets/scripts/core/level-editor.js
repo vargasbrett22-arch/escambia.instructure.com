@@ -1112,11 +1112,12 @@ class LevelEditor {
     this._player.setCubeVisible(true);
 
     const editorStartPos = this._getLatestEditorStartPosition();
-    const savedSongOffsetMs = Number(this._getCurrentEditorLevelRecord?.().level?.songOffsetMs ?? 0);
-    const editorSongOffsetSeconds = Number.isFinite(savedSongOffsetMs) ? Math.max(0, savedSongOffsetMs) / 1000 : 0;
+    const savedSongOffsetMs = Number(this._getCurrentEditorLevelRecord?.().level?.songOffsetMs ?? 0) || 0;
+    const pendingSongOffsetMs = Number(this._editorPendingSongOffsetMs ?? savedSongOffsetMs) || 0;
+    const editorSongOffsetDeltaSeconds = (pendingSongOffsetMs - savedSongOffsetMs) / 1000;
     const editorStartMusicOffset = (editorStartPos && this._level?.getSongOffsetForX
         ? this._level.getSongOffsetForX(editorStartPos.x || 0, { sourceObjects: window.levelObjects })
-        : 0) + editorSongOffsetSeconds;
+        : 0) + editorSongOffsetDeltaSeconds;
     if (editorStartPos) {
         this._applyEditorPlaytestStartPosition(editorStartPos);
     } else {
@@ -8814,10 +8815,10 @@ class LevelEditor {
         songOffsetInput = String(this._editorPendingSongOffsetMs);
     };
 
-    const offsetLabel = this.add.bitmapText(-285, 165, "goldFont", "Song Offset (ms):", 25).setOrigin(0, 0.5);
-    const offsetBg = this.add.nineslice(-90, 165, "GJ_button04", null, 175, 48, 18, 18, 18, 18);
-    const offsetText = this.add.bitmapText(-90, 165, "bigFont", songOffsetInput, 27).setOrigin(0.5);
-    const offsetHit = this.add.zone(-90, 165, 175, 48).setInteractive();
+    const offsetLabel = this.add.bitmapText(-455, 165, "goldFont", "Song Offset (ms):", 25).setOrigin(0, 0.5);
+    const offsetBg = this.add.nineslice(-175, 165, "GJ_button04", null, 145, 48, 18, 18, 18, 18);
+    const offsetText = this.add.bitmapText(-175, 165, "bigFont", songOffsetInput, 25).setOrigin(0.5);
+    const offsetHit = this.add.zone(-175, 165, 145, 48).setInteractive();
     inner.add([offsetLabel, offsetBg, offsetText, offsetHit]);
     const refreshOffsetText = () => offsetText.setText(songOffsetFocused ? songOffsetInput + "|" : (songOffsetInput || "0"));
     offsetHit.on("pointerdown", (pointer) => {
@@ -8839,7 +8840,7 @@ class LevelEditor {
         this._editorSongOffsetPreviewActive = false;
         this._audio?.reset?.();
     };
-    makeOffsetActionButton(85, "Preview", () => {
+    makeOffsetActionButton(15, "Preview", () => {
         if (songCategory === "custom") commitCustomSongDraft(); else commitNormalSongDraft();
         commitSongOffsetDraft();
         songOffsetFocused = false;
@@ -8847,11 +8848,19 @@ class LevelEditor {
         this._editorTextInputFocused = false;
         refreshOffsetText();
         this._audio?.reset?.();
-        this._audio?.startMusic?.(this._editorPendingSongOffsetMs / 1000);
+        const savedOffsetMs = Number(currentLevel?.songOffsetMs ?? 0) || 0;
+        this._audio?.startMusic?.((this._editorPendingSongOffsetMs - savedOffsetMs) / 1000);
         songOffsetPreviewActive = true;
         this._editorSongOffsetPreviewActive = true;
     });
-    makeOffsetActionButton(235, "Stop", () => this._stopEditorSongOffsetPreview());
+    makeOffsetActionButton(185, "OK", () => {
+        commitSongOffsetDraft();
+        songOffsetFocused = false;
+        customFocused = false;
+        this._editorTextInputFocused = false;
+        refreshOffsetText();
+        this._stopEditorSongOffsetPreview();
+    });
 
     this._editorLevelSettingsKeyHandler = (event) => {
         if (!this._editorLevelSettingsPopup) return;
