@@ -1298,8 +1298,8 @@ class GameScene extends UIScene {
   }
   _loadKeybinds() {
     const defaults = {
-      jump: ["Space", "KeyG", "KeyL", "KeyW"],
-      jump2: ["ArrowUp", "KeyH"],
+      jump: ["Space", "KeyG", "KeyL", "KeyW", "ArrowUp"],
+      jump2: ["KeyH"],
       pause: [],
       restart: ["KeyR"],
       noclip: ["KeyN"],
