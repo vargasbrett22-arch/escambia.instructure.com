@@ -1342,10 +1342,29 @@ class GameScene extends UIScene {
     localStorage.setItem("gd_keybinds", JSON.stringify(window.keybinds));
   }
 
+  _refreshPlatformerMode() {
+    const levelName = String(window.currentlevel?.[1] || "");
+    const levelId = String(window.currentlevel?.[2] || "").replace(/\D/g, "");
+    const nextMode = /plat/i.test(levelName) || levelId.endsWith("420") ||
+      localStorage.getItem("geose_forcePlatformer") === "true";
+    if (this._platformerMode !== nextMode) {
+      this._platformerMode = nextMode;
+      this._platformerJumpHeld = false;
+      if (this._state) {
+        this._state.upKeyDown = false;
+        this._state.upKeyPressed = false;
+        this._state.queuedHold = false;
+        this._state._orbActivationConsumedForPress = false;
+      }
+    }
+    return nextMode;
+  }
+
   _startGame() {
     if (!this._menuActive) {
       return;
     }
+    this._refreshPlatformerMode();
     const _instant = !!this._instantLevelStart;
     this._instantLevelStart = false;
     const _dismiss = (target, tweenProps, cleanup) => {
@@ -1747,6 +1766,7 @@ class GameScene extends UIScene {
     this._mirrorAnimating = false;
   }
   _restartLevel() {
+    this._refreshPlatformerMode();
     this._attempts++;
     localStorage.setItem("gd_totalAttempts", this._attempts);
     this._bumpLevelStat("Attempts");
