@@ -749,11 +749,14 @@ class PlayerObject {
   }
   _isObjectActivated(gameObj) {
     if (!gameObj) return false;
+    // In platformer mode, interactive objects can be used again on later contacts.
+    if (this._scene?._platformerMode && gameObj.multiActivate) return false;
     if (!this._usesIndependentActivation(gameObj)) return !!gameObj.activated;
     return !!gameObj._activatedByPlayer?.[this._getActivationKey()];
   }
   _setObjectActivated(gameObj, activated = true) {
     if (!gameObj) return;
+    if (this._scene?._platformerMode) gameObj.multiActivate = true;
     if (!this._usesIndependentActivation(gameObj)) {
       gameObj.activated = !!activated;
       return;
@@ -5479,6 +5482,7 @@ if (this.p.isFlying || this.p.isUfo) {
             : this._isPlayerTouchingPortalHitbox(gameObj, pieceWidth, playersY, _broadSize);
           if (!_broadPhaseHit) continue;
         }
+        if (this._scene?._platformerMode) gameObj.multiActivate = true;
         if (_colType === "portal_teleport" && this._ignoreTeleportUntilClear) {
           _touchingTeleportDuringRespawnIgnore = true;
           this._setObjectActivated(gameObj, true);
