@@ -1112,9 +1112,11 @@ class LevelEditor {
     this._player.setCubeVisible(true);
 
     const editorStartPos = this._getLatestEditorStartPosition();
-    const editorStartMusicOffset = editorStartPos && this._level?.getSongOffsetForX
+    const savedSongOffsetMs = Number(this._getCurrentEditorLevelRecord?.().level?.songOffsetMs ?? 0);
+    const editorSongOffsetSeconds = Number.isFinite(savedSongOffsetMs) ? Math.max(0, savedSongOffsetMs) / 1000 : 0;
+    const editorStartMusicOffset = (editorStartPos && this._level?.getSongOffsetForX
         ? this._level.getSongOffsetForX(editorStartPos.x || 0, { sourceObjects: window.levelObjects })
-        : 0;
+        : 0) + editorSongOffsetSeconds;
     if (editorStartPos) {
         this._applyEditorPlaytestStartPosition(editorStartPos);
     } else {
@@ -3265,6 +3267,7 @@ class LevelEditor {
 
   _closeEditorLevelSettingsPopup() {
     this._editorTextInputFocused = false;
+    if (this._editorSongOffsetPreviewActive) this._stopEditorSongOffsetPreview?.();
 
     if (!this._editorLevelSettingsPopup) return;
 
@@ -8525,6 +8528,11 @@ class LevelEditor {
         level: currentLevel
     } = this._getCurrentEditorLevelRecord();
 
+    let songOffsetInput = String(Math.max(0, Math.round(Number(this._editorPendingSongOffsetMs ?? currentLevel?.songOffsetMs ?? 0) || 0)));
+    let songOffsetFocused = false;
+    let songOffsetPreviewActive = false;
+    this._editorSongOffsetPreviewActive = false;
+
     if ((this._editorPendingSongId ?? currentLevel?.songId ?? -1) > 0) {
         songCategory = "custom";
     }
@@ -8800,8 +8808,67 @@ class LevelEditor {
         blurCustomSongInput(false);
     });
 
+    const commitSongOffsetDraft = () => {
+        const parsed = Number.parseInt(songOffsetInput || "0", 10);
+        this._editorPendingSongOffsetMs = Number.isFinite(parsed) ? Phaser.Math.Clamp(parsed, 0, 3600000) : 0;
+        songOffsetInput = String(this._editorPendingSongOffsetMs);
+    };
+
+    const offsetLabel = this.add.bitmapText(-285, 165, "goldFont", "Song Offset (ms):", 25).setOrigin(0, 0.5);
+    const offsetBg = this.add.nineslice(-90, 165, "GJ_button04", null, 175, 48, 18, 18, 18, 18);
+    const offsetText = this.add.bitmapText(-90, 165, "bigFont", songOffsetInput, 27).setOrigin(0.5);
+    const offsetHit = this.add.zone(-90, 165, 175, 48).setInteractive();
+    inner.add([offsetLabel, offsetBg, offsetText, offsetHit]);
+    const refreshOffsetText = () => offsetText.setText(songOffsetFocused ? songOffsetInput + "|" : (songOffsetInput || "0"));
+    offsetHit.on("pointerdown", (pointer) => {
+        songOffsetFocused = true;
+        customFocused = false;
+        this._editorTextInputFocused = true;
+        refreshOffsetText();
+        stopInputEvent(pointer?.event);
+    });
+    const makeOffsetActionButton = (x, label, callback) => {
+        const bg = this.add.nineslice(x, 165, "GJ_button01", null, 135, 48, 18, 18, 18, 18).setInteractive();
+        const txt = this.add.bitmapText(x, 163, "bigFont", label, 23).setOrigin(0.5);
+        inner.add([bg, txt]);
+        this._makeCompositeBouncyButton(bg, [bg, txt], 1, callback);
+    };
+    this._stopEditorSongOffsetPreview = () => {
+        if (!songOffsetPreviewActive) return;
+        songOffsetPreviewActive = false;
+        this._editorSongOffsetPreviewActive = false;
+        this._audio?.reset?.();
+    };
+    makeOffsetActionButton(85, "Preview", () => {
+        if (songCategory === "custom") commitCustomSongDraft(); else commitNormalSongDraft();
+        commitSongOffsetDraft();
+        songOffsetFocused = false;
+        customFocused = false;
+        this._editorTextInputFocused = false;
+        refreshOffsetText();
+        this._audio?.reset?.();
+        this._audio?.startMusic?.(this._editorPendingSongOffsetMs / 1000);
+        songOffsetPreviewActive = true;
+        this._editorSongOffsetPreviewActive = true;
+    });
+    makeOffsetActionButton(235, "Stop", () => this._stopEditorSongOffsetPreview());
+
     this._editorLevelSettingsKeyHandler = (event) => {
         if (!this._editorLevelSettingsPopup) return;
+        if (songOffsetFocused) {
+            if (event.key === "Escape" || event.key === "Enter") {
+                songOffsetFocused = false;
+                this._editorTextInputFocused = false;
+                commitSongOffsetDraft();
+                refreshOffsetText();
+                stopInputEvent(event);
+                return;
+            }
+            if (event.key === "Backspace") { songOffsetInput = songOffsetInput.slice(0, -1); refreshOffsetText(); stopInputEvent(event); return; }
+            if (/^[0-9]$/.test(event.key) && songOffsetInput.length < 8) { songOffsetInput += event.key; refreshOffsetText(); stopInputEvent(event); return; }
+            if (event.key.length === 1 || event.key.startsWith("Arrow")) stopInputEvent(event);
+            return;
+        }
         if (songCategory !== "custom" || !customFocused) return;
 
         if (event.key === "Escape") {
@@ -8840,10 +8907,8 @@ class LevelEditor {
     updateSongUi();
 
     this._makeEditorOkButton(inner, 0, (panelH / 2) - 45, "OK", () => {
-        if (songCategory === "custom") {
-            commitCustomSongDraft();
-        }
-
+        if (songCategory === "custom") commitCustomSongDraft();
+        commitSongOffsetDraft();
         this._closeEditorLevelSettingsPopup();
     });
   }
@@ -9124,6 +9189,10 @@ _serializeObject(object) {
             createdLevels[levelIndex].songId = this._editorPendingSongId;
             createdLevels[levelIndex].song = this._editorPendingSongName || createdLevels[levelIndex].song;
         }
+        if (this._editorPendingSongOffsetMs !== undefined) {
+            const parsedSongOffset = Number(this._editorPendingSongOffsetMs);
+            createdLevels[levelIndex].songOffsetMs = Number.isFinite(parsedSongOffset) ? Math.max(0, Math.round(parsedSongOffset)) : 0;
+        }
 
         try {
             window.gameCache.setItemWithQuotaRecovery("created_levels", JSON.stringify(createdLevels));
@@ -9139,6 +9208,7 @@ _serializeObject(object) {
 
         this._editorPendingSongId = undefined;
         this._editorPendingSongName = undefined;
+        this._editorPendingSongOffsetMs = undefined;
     }
     return true;
   }
