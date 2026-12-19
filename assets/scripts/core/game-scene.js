@@ -2434,8 +2434,12 @@ class GameScene extends UIScene {
     rawPercent = Math.min(100, Math.max(0, rawPercent));
      const shownPercent = this._levelWon ? (this._interpolatedPercent || 0) : rawPercent;
       if (this._platformerMode) {
-        const elapsed = Math.max(0, Math.floor(this._playTime || 0));
-        const timerText = Math.floor(elapsed / 60) + ":" + String(elapsed % 60).padStart(2, "0");
+        const elapsedMs = Math.max(0, Math.floor((this._playTime || 0) * 1000));
+        const totalSeconds = Math.floor(elapsedMs / 1000);
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        const milliseconds = elapsedMs % 1000;
+        const timerText = minutes + ":" + String(seconds).padStart(2, "0") + "." + String(milliseconds).padStart(3, "0");
         if (!this._labelTextCurrent(this._percentageLabel, timerText)) this._setLabelText(this._percentageLabel, timerText, timerText);
       } else if (window.percentageDecimals) {
         const key = 1e9 + Math.round(shownPercent * 100);
