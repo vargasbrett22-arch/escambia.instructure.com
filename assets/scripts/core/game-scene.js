@@ -499,6 +499,56 @@ const ORB_PARTICLE_COLORS = {
   1751: 0xff00d2,
   3644: 0xff8c1a
 };
+// Platformer movement adapted for the current GameScene physics loop.
+function gdPlatIsWall(o) {
+  return !!o && o.type === "solid" && parseInt(o.objid ?? 0, 10) !== 143;
+}
+function gdPlatBox(o) {
+  const r = o.hitbox_radius;
+  return r != null
+    ? { l:o.x-r, r:o.x+r, lo:o.y-r, hi:o.y+r }
+    : { l:o.x-o.w/2, r:o.x+o.w/2, lo:o.y-o.h/2, hi:o.y+o.h/2 };
+}
+function gdPlatNearby(player, x) {
+  try {
+    const layer = player && player._gameLayer;
+    return layer && typeof layer.getNearbySectionObjects === "function"
+      ? layer.getNearbySectionObjects(x).filter(gdPlatIsWall) : [];
+  } catch (_) { return []; }
+}
+function gdPlatSweep(scene, fromX, dx) {
+  if (!Number.isFinite(dx) || dx === 0) return 0;
+  const p = scene._player && scene._player.p;
+  if (!p) return dx;
+  const size = p.isMini ? 18 : 30;
+  const feet = p.y - size + 20;
+  const head = p.y + size - 3;
+  let targetX = fromX + dx;
+  for (const o of gdPlatNearby(scene._player, targetX)) {
+    const b = gdPlatBox(o);
+    if (!(head > b.lo && feet < b.hi)) continue;
+    if (dx > 0 && fromX + size <= b.l + 0.01 && targetX + size > b.l) {
+      targetX = Math.min(targetX, b.l - size);
+    } else if (dx < 0 && fromX - size >= b.r - 0.01 && targetX - size < b.r) {
+      targetX = Math.max(targetX, b.r + size);
+    }
+  }
+  return targetX - fromX;
+}
+function gdPlatBonk(player, worldX) {
+  const p = player && player.p;
+  if (!p || p.isFlying || p.isUfo || p.isWave || p.isSpider || p.isDead) return;
+  if (p.yVelocity >= 0) return;
+  const size = p.isMini ? 18 : 30;
+  for (const o of gdPlatNearby(player, worldX)) {
+    const b = gdPlatBox(o);
+    if (!(worldX + size - 5 > b.l && worldX - size + 5 < b.r)) continue;
+    if (p.y - size < b.hi && p.lastY - size >= b.hi - 0.5) {
+      p.y = b.hi + size;
+      p.yVelocity = 0;
+    }
+  }
+}
 class GameScene extends UIScene {
   constructor() {
     super({
@@ -663,6 +713,11 @@ class GameScene extends UIScene {
     window._totalusercoins = this._totalusercoins;
     window._completedLevels = parseInt(localStorage.getItem("gd_completedLevels") || "0", 10);
     this._playTime = 0;
+    const _platName = String(window.currentlevel?.[1] || "");
+    const _platId = String(window.currentlevel?.[2] || "").replace(/\\D/g, "");
+    this._platformerMode = /plat/i.test(_platName) || _platId.endsWith("420") ||
+      localStorage.getItem("geose_forcePlatformer") === "true";
+    this._platformerFacing = 1;
     this._menuActive = true;
     this._slideIn = false;
     this._slideGroundX = null;
@@ -677,6 +732,39 @@ class GameScene extends UIScene {
     this._rightKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.RIGHT);
     this._aKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.A);
     this._dKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D);
+    this._wKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.W);
+    this._upKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.UP);
+    this._platformerSpaceKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
+    this._platformerJumpHeld = false;
+    const _platJumpDown = (event) => {
+      if (!this._platformerMode || this._menuActive || this._slideIn || this._paused || this._state.isDead) return;
+      const code = event.code;
+      if (code !== "KeyW" && code !== "ArrowUp" && code !== "Space") return;
+      if (!this._platformerJumpHeld) {
+        this._platformerJumpHeld = true;
+        this._state.upKeyDown = true;
+        this._state.upKeyPressed = true;
+        this._state.queuedHold = true;
+        this._state._orbActivationConsumedForPress = false;
+        if (this._state.canJump) this._player.updateJump(0);
+      }
+    };
+    const _platJumpUp = (event) => {
+      const code = event.code;
+      if (code !== "KeyW" && code !== "ArrowUp" && code !== "Space") return;
+      this._platformerJumpHeld = false;
+      if (this._state) {
+        this._state.upKeyDown = false;
+        this._state.upKeyPressed = false;
+        this._state.queuedHold = false;
+      }
+    };
+    this.input.keyboard.on("keydown", _platJumpDown);
+    this.input.keyboard.on("keyup", _platJumpUp);
+    this.events.once("shutdown", () => {
+      this.input.keyboard.off("keydown", _platJumpDown);
+      this.input.keyboard.off("keyup", _platJumpUp);
+    });
 
     this._startPosIndex = -1;
 
@@ -2316,15 +2404,19 @@ class GameScene extends UIScene {
     let rawPercent = (this._playerWorldX / this._level.endXPos) * 100;
     rawPercent = Math.min(100, Math.max(0, rawPercent));
      const shownPercent = this._levelWon ? (this._interpolatedPercent || 0) : rawPercent;
-      if (window.percentageDecimals) {
+      if (this._platformerMode) {
+        const elapsed = Math.max(0, Math.floor(this._playTime || 0));
+        const timerText = Math.floor(elapsed / 60) + ":" + String(elapsed % 60).padStart(2, "0");
+        if (!this._labelTextCurrent(this._percentageLabel, timerText)) this._setLabelText(this._percentageLabel, timerText, timerText);
+      } else if (window.percentageDecimals) {
         const key = 1e9 + Math.round(shownPercent * 100);
         if (!this._labelTextCurrent(this._percentageLabel, key)) this._setLabelText(this._percentageLabel, key, shownPercent.toFixed(2) + "%");
       } else {
         const key = Math.floor(shownPercent);
         if (!this._labelTextCurrent(this._percentageLabel, key)) this._setLabelText(this._percentageLabel, key, key + "%");
       }
-      this._percentageLabel.setVisible(window.showPercentage && !this._menuActive);
-      this._updateProgressBar(shownPercent);
+      this._percentageLabel.setVisible((this._platformerMode || window.showPercentage) && !this._menuActive);
+      this._updateProgressBar(this._platformerMode ? 0 : shownPercent);
       const startPosTotal = this._level._startPositions ? this._level._startPositions.length : 0;
     if (startPosTotal !== this._startPosCount) {
       this._startPosCount = startPosTotal;
@@ -2776,8 +2868,19 @@ class GameScene extends UIScene {
       const _primarySharedBefore = this._getDualSharedSignature(this._state);
       this._player.updateJump(verticalDelta);
       this._state.y += this._state.yVelocity * verticalDelta;
-      this._playerWorldX += horizontalDelta;
+      if (this._platformerMode) {
+        const left = !this._freecamActive && (this._aKey.isDown || this._leftKey.isDown);
+        const right = !this._freecamActive && (this._dKey.isDown || this._rightKey.isDown);
+        const direction = (right ? 1 : 0) - (left ? 1 : 0);
+        if (direction) this._platformerFacing = direction;
+        const requestedX = direction * Math.max(Math.abs(horizontalDelta), subStepDelta * 1.35);
+        const safeX = gdPlatSweep(this, this._playerWorldX, requestedX);
+        this._playerWorldX += safeX;
+      } else {
+        this._playerWorldX += horizontalDelta;
+      }
       this._player.checkCollisions(this._playerWorldX - centerX);
+      if (this._platformerMode) gdPlatBonk(this._player, this._playerWorldX);
       const _primaryGravityChanged = this._isDual && !!this._state.gravityFlipped !== _primaryGravityBefore;
       const _waveGravitySync = _primaryGravityChanged && this._state.isWave && this._state2.isWave;
       let _primaryGravitySynced = false;
