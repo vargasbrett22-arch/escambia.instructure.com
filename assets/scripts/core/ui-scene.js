@@ -8796,7 +8796,7 @@ window.open("https://github.com/web-dashers/web-dashers.github.io", "_blank"); }
     this._gwProgressFill = fill;
     this._gwProgressFrame = frame;
   }
-  const barOn = !!window.progressBar && !this._menuActive;
+  const barOn = !!window.progressBar && !this._menuActive && !this._platformerMode;
   this._gwProgressBar.setVisible(barOn);
   const pct = Phaser.Math.Clamp(percent, 0, 100);
   if (barOn) this._gwProgressFill.setSize(Math.max(1, 412 * pct / 100), 16).setVisible(pct > 0).setTint(window.mainColor);
