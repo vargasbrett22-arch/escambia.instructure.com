@@ -8816,7 +8816,7 @@ class LevelEditor {
     };
 
     const offsetRowY = -70;
-    const offsetLabel = this.add.bitmapText(-455, offsetRowY, "goldFont", "Song Offset (ms):", 25).setOrigin(0, 0.5);
+    const offsetLabel = this.add.bitmapText(0, offsetRowY + 58, "goldFont", "SONG OFFSET (MS)", 25).setOrigin(0.5, 0.5);
     const offsetBg = this.add.nineslice(-175, offsetRowY, "GJ_button04", null, 145, 48, 18, 18, 18, 18);
     const offsetText = this.add.bitmapText(-175, offsetRowY, "bigFont", songOffsetInput, 25).setOrigin(0.5);
     const offsetHit = this.add.zone(-175, offsetRowY, 145, 48).setInteractive();
