@@ -86,7 +86,21 @@ class AudioManager {
   _getLevelSongStartOffset() {
     const rawOffset = window.settingsMap?.["kA13"] ?? 0;
     const parsedOffset = Number(rawOffset);
-    return Number.isFinite(parsedOffset) ? parsedOffset : 0;
+    const levelOffset = Number.isFinite(parsedOffset) ? parsedOffset : 0;
+    const createdId = window.currentlevel?.[2];
+    if (createdId === undefined || createdId === null) return levelOffset;
+    try {
+      const createdLevels = JSON.parse(localStorage.getItem("created_levels") || "[]");
+      const record = Array.isArray(createdLevels)
+        ? createdLevels.find(level => String(level?.createdId) === String(createdId))
+        : null;
+      const rawCustomOffsetMs = Number(record?.songOffsetMs ?? 0);
+      const customOffsetSeconds = Number.isFinite(rawCustomOffsetMs) ? Math.max(0, rawCustomOffsetMs) / 1000 : 0;
+      return levelOffset + customOffsetSeconds;
+    } catch (err) {
+      console.warn("Could not read custom level song offset", err);
+      return levelOffset;
+    }
   }
   _shouldUsePracticeSong() {
     return !!(this._scene?._practicedMode?.practiceMode && !window.practiceMusicSync);
