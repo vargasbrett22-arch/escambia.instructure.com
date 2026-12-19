@@ -5174,6 +5174,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           "Show CPS": "Shows when you click in a level in the top left of your screen.",
           "Show Glow": "Shows glow for basic object sets.",
           "Particles": "Turns every particle effect on or off, including the player trails and portals.",
+           "Force Platformer": "Enables platformer-style movement. Use A/D or the arrow keys to move left and right, and W, Up, or Space to jump.",
           "Cull Distance": "Changes how many objects are shown. [DOES NOT SAVE!!]",
           "Default Mini Icon": "Sets player icon in min mode to default.",
           "Safe Mode": "Enables when Noclip or Speedhack are on. Disables level Completion when enabled.",
@@ -5598,6 +5599,18 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
               25,
               true,
               "Particles"
+          );
+
+           createToggle(container, column2X, startY + (spacingY * 6), "Force Platformer",
+              () => localStorage.getItem("geose_forcePlatformer") === "true",
+              (v) => {
+                  if (v) localStorage.setItem("geose_forcePlatformer", "true");
+                  else localStorage.removeItem("geose_forcePlatformer");
+              },
+              null,
+              25,
+              true,
+              "Force Platformer"
           );
            createToggle(container, column2X, startY + (spacingY * 4), "Default Mini Icon",
               () => window.enableMiniIcon,
