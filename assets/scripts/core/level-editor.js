@@ -8154,7 +8154,7 @@ class LevelEditor {
     const centerX = sw / 2;
     const centerY = sh / 2;
     const panelW = 1000;
-    const panelH = 660;
+    const panelH = 760;
 
     this._editorLevelSettingsPopup = this.add.container(0, 0).setScrollFactor(0).setDepth(2300);
     const dim = this.add.rectangle(0, 0, sw, sh, 0x000000, 0.55).setOrigin(0).setInteractive();
@@ -8815,7 +8815,7 @@ class LevelEditor {
         songOffsetInput = String(this._editorPendingSongOffsetMs);
     };
 
-    const offsetRowY = 245;
+    const offsetRowY = 315;
     const offsetLabel = this.add.bitmapText(-455, offsetRowY, "goldFont", "Song Offset (ms):", 25).setOrigin(0, 0.5);
     const offsetBg = this.add.nineslice(-175, offsetRowY, "GJ_button04", null, 145, 48, 18, 18, 18, 18);
     const offsetText = this.add.bitmapText(-175, offsetRowY, "bigFont", songOffsetInput, 25).setOrigin(0.5);
