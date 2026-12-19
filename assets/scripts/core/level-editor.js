@@ -8154,7 +8154,7 @@ class LevelEditor {
     const centerX = sw / 2;
     const centerY = sh / 2;
     const panelW = 1000;
-    const panelH = 600;
+    const panelH = 660;
 
     this._editorLevelSettingsPopup = this.add.container(0, 0).setScrollFactor(0).setDepth(2300);
     const dim = this.add.rectangle(0, 0, sw, sh, 0x000000, 0.55).setOrigin(0).setInteractive();
@@ -8815,10 +8815,11 @@ class LevelEditor {
         songOffsetInput = String(this._editorPendingSongOffsetMs);
     };
 
-    const offsetLabel = this.add.bitmapText(-455, 165, "goldFont", "Song Offset (ms):", 25).setOrigin(0, 0.5);
-    const offsetBg = this.add.nineslice(-175, 165, "GJ_button04", null, 145, 48, 18, 18, 18, 18);
-    const offsetText = this.add.bitmapText(-175, 165, "bigFont", songOffsetInput, 25).setOrigin(0.5);
-    const offsetHit = this.add.zone(-175, 165, 145, 48).setInteractive();
+    const offsetRowY = 245;
+    const offsetLabel = this.add.bitmapText(-455, offsetRowY, "goldFont", "Song Offset (ms):", 25).setOrigin(0, 0.5);
+    const offsetBg = this.add.nineslice(-175, offsetRowY, "GJ_button04", null, 145, 48, 18, 18, 18, 18);
+    const offsetText = this.add.bitmapText(-175, offsetRowY, "bigFont", songOffsetInput, 25).setOrigin(0.5);
+    const offsetHit = this.add.zone(-175, offsetRowY, 145, 48).setInteractive();
     inner.add([offsetLabel, offsetBg, offsetText, offsetHit]);
     const refreshOffsetText = () => offsetText.setText(songOffsetFocused ? songOffsetInput + "|" : (songOffsetInput || "0"));
     offsetHit.on("pointerdown", (pointer) => {
@@ -8829,8 +8830,8 @@ class LevelEditor {
         stopInputEvent(pointer?.event);
     });
     const makeOffsetActionButton = (x, label, callback) => {
-        const bg = this.add.nineslice(x, 165, "GJ_button01", null, 135, 48, 18, 18, 18, 18).setInteractive();
-        const txt = this.add.bitmapText(x, 163, "bigFont", label, 23).setOrigin(0.5);
+        const bg = this.add.nineslice(x, offsetRowY, "GJ_button01", null, 135, 48, 18, 18, 18, 18).setInteractive();
+        const txt = this.add.bitmapText(x, offsetRowY - 2, "bigFont", label, 23).setOrigin(0.5);
         inner.add([bg, txt]);
         this._makeCompositeBouncyButton(bg, [bg, txt], 1, callback);
     };
