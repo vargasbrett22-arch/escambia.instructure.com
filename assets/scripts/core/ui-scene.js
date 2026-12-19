@@ -5481,6 +5481,18 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           "Hide Practice UI"
         );
 
+        createToggle(container, column2X, startY + (spacingY * 5), "Force Platformer",
+          () => localStorage.getItem("geose_forcePlatformer") === "true",
+          (v) => {
+            if (v) localStorage.setItem("geose_forcePlatformer", "true");
+            else localStorage.removeItem("geose_forcePlatformer");
+          },
+          null,
+          25,
+          true,
+          "Force Platformer"
+        );
+
         createNumberInput(container, column2X, startY + (spacingY * 2), "Respawn Delay (s)",
           () => window.respawnDelay,
           (v) => { window.respawnDelay = v; },
@@ -5599,18 +5611,6 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
               25,
               true,
               "Particles"
-          );
-
-           createToggle(container, column2X, startY + (spacingY * 6), "Force Platformer",
-              () => localStorage.getItem("geose_forcePlatformer") === "true",
-              (v) => {
-                  if (v) localStorage.setItem("geose_forcePlatformer", "true");
-                  else localStorage.removeItem("geose_forcePlatformer");
-              },
-              null,
-              25,
-              true,
-              "Force Platformer"
           );
            createToggle(container, column2X, startY + (spacingY * 4), "Default Mini Icon",
               () => window.enableMiniIcon,
