@@ -1356,6 +1356,15 @@ class GameScene extends UIScene {
         this._state.queuedHold = false;
         this._state._orbActivationConsumedForPress = false;
       }
+      // Clear activation state when changing modes so classic mode does not
+      // inherit platformer multi-use flags (and vice versa).
+      const objects = Array.isArray(window.levelObjects) ? window.levelObjects : [];
+      for (const obj of objects) {
+        if (!obj) continue;
+        obj.multiActivate = false;
+        obj.activated = false;
+        if (obj._activatedByPlayer) obj._activatedByPlayer = {};
+      }
     }
     return nextMode;
   }
