@@ -168,9 +168,9 @@ window.allLevels = [
         ["Creator", "Artist"]
     ],
     [
-        "stopping_67_now",
-        "Stopping 67 Now",
-        "level_3420",
+        "pure_slop",
+        "Pure Slop",
+        "level_451530",
         ["sirmircowave", "CREO"]
     ],
     [
