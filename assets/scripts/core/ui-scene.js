@@ -485,6 +485,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
         "difficulty_09_btn2_001.png": { w: 74, h: 88, rotated: false },
         "difficulty_10_btn2_001.png": { w: 80, h: 91, rotated: false },
         "difficulty_auto_btn_001.png": { w: 60, h: 85, rotated: false },
+        "GJ_adChestBtn_001.png":{ w:111, h: 128, rotated: false},
       };
       const diffIdx = Math.min(_diffFrames.length - 1, Math.max(0, lvl.difficulty || 0));
       const _diffMeta = _diffSizes[_diffFrames[diffIdx]];
@@ -4280,9 +4281,9 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
  };
  const isEveryEnd = (levelId) => levelId === "level_99";
  const levelCoinRequirements = {
- "level_14": 10,
- "level_18": 20,
- "level_20": 30
+ "level_14": 0,
+ "level_18": 0,
+ "level_20": 0,
  };
  const getLevelCoinRequirement = (levelId) => levelCoinRequirements[levelId] || 0;
  this._fadeThroughBlack();
@@ -4617,7 +4618,8 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
  "level_116489424": "diffIcon_00_btn_001",
  "level_4284013": "diffIcon_06_btn_001",
  "level_56199846": "diffIcon_04_btn_001",
- "level_23": "diffIcon_10_btn_001"
+ "level_23": "diffIcon_10_btn_001",
+ "level_451530": "GJ_adChestBtn_001",
  };
  const diffIconKey = levelDifficultyMap[levelId] || "diffIcon_05_btn_001";
  const diffFrame = diffIconKey + ".png";
