@@ -1,20 +1,21 @@
  // editable config stuff 
 
 if (window.mainColor == null) {
-  window.mainColor = parseInt(localStorage.getItem("iconMainColor") || "04FF00", 16);
+  window.mainColor = parseInt(localStorage.getItem("iconMainColor") || "#ff7d7d", 16);
 }
 if (window.secondaryColor == null) {
-  window.secondaryColor = parseInt(localStorage.getItem("iconSecondaryColor") || "00FBFF", 16);
+  window.secondaryColor = parseInt(localStorage.getItem("iconSecondaryColor") || "#ffa040", 16);
 }
 window.iconGlowColor = parseInt(localStorage.getItem("iconGlowColor") || "7DFF00", 16);
 window.iconGlowEnabled = localStorage.getItem("iconGlowEnabled") === "true";
-window.currentPlayer = localStorage.getItem("iconCurrentPlayer") || "player_01";
-window.currentShip   = localStorage.getItem("iconCurrentShip")   || "ship_01";
-window.currentBall   = localStorage.getItem("iconCurrentBall")   || "player_ball_01";
+window.currentPlayer = localStorage.getItem("iconCurrentPlayer") || "player_458";
+window.currentShip   = localStorage.getItem("iconCurrentShip")   || "ship_83";
+window.currentBall   = localStorage.getItem("iconCurrentBall")   || "player_ball_104";
 window.currentWave   = localStorage.getItem("iconCurrentWave")   || "dart_01";
-window.currentSpider = localStorage.getItem("iconCurrentSpider") || "spider_01";
-window.currentBird   = localStorage.getItem("iconCurrentBird")   || "bird_01";
-window.currentSwing = localStorage.getItem("iconCurrentSwing") || "swing_01";
+window.currentSpider = localStorage.getItem("iconCurrentSpider") || "spider_46";
+window.currentBird   = localStorage.getItem("iconCurrentBird")   || "bird_149";
+window.currentSwing = localStorage.getItem("iconCurrentSwing") || "swing_07";
+window.currentRobot = localStorage.getItem("iconCurrentRobot") || "robot_53";
 const readIconEffectID = (key, max) => {
   const value = Number(localStorage.getItem(key));
   return Number.isInteger(value) && value >= 1 && value <= max ? value : 1;
