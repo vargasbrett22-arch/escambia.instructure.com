@@ -195,7 +195,7 @@ const fs = 1000;
 const gs = 1001;
 
 
-window.ICON_COUNTS = { icon: 486, ship: 169, ball: 119, wave: 96, ufo: 149, robot: 68, spider: 69, swing: 43 };
+window.ICON_COUNTS = { icon: 487, ship: 169, ball: 119, wave: 96, ufo: 149, robot: 68, spider: 70, swing: 43 };
 
 const ICON_BASE_RE = /^((?:player_ball|player|ship|dart|bird|spider|robot|swing)_\d{2,3})(?:_.*)?_001\.png$/;
 window._iconAtlasFailed  = window._iconAtlasFailed  || new Set();
@@ -434,7 +434,7 @@ function _ensureIconLoaderHooks(scene) {
   });
 }
 function getAllIconBases() {
-  const c = Object.assign({ icon: 485, ship: 169, ball: 119, wave: 96, ufo: 149, robot: 68, spider: 69, swing: 43 }, window.ICON_COUNTS || {});
+  const c = Object.assign({ icon: 487, ship: 169, ball: 119, wave: 96, ufo: 149, robot: 68, spider: 70, swing: 43 }, window.ICON_COUNTS || {});
   const prefixes = { icon: "player", ship: "ship", ball: "player_ball", wave: "dart", ufo: "bird", robot: "robot", spider: "spider", swing: "swing" };
   const seen = new Set(getEquippedIconBases());
   const out = Array.from(seen);
