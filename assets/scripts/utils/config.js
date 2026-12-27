@@ -1,10 +1,10 @@
  // editable config stuff 
 
 if (window.mainColor == null) {
-  window.mainColor = parseInt(localStorage.getItem("iconMainColor") || "#ff7d7d", 16);
+  window.mainColor = parseInt(localStorage.getItem("iconMainColor") || "ff7d7d", 16);
 }
 if (window.secondaryColor == null) {
-  window.secondaryColor = parseInt(localStorage.getItem("iconSecondaryColor") || "#ffa040", 16);
+  window.secondaryColor = parseInt(localStorage.getItem("iconSecondaryColor") || "ffa040", 16);
 }
 window.iconGlowColor = parseInt(localStorage.getItem("iconGlowColor") || "7DFF00", 16);
 window.iconGlowEnabled = localStorage.getItem("iconGlowEnabled") === "true";
