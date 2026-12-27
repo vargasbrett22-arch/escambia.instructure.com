@@ -2542,7 +2542,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
 
     this._iconOverlay = null;
     const _iconCounts = Object.assign(
-      { icon: 487, ship: 169, ball: 119, wave: 96, ufo: 149, robot: 68, spider: 70, swing: 43 },
+      { icon: 497, ship: 179, ball: 129, wave: 106, ufo: 159, robot: 78, spider: 80, swing: 53 },
       window.ICON_COUNTS || {}
     );
     // Keep the Ball selector aligned with the 119 available ball icons.
