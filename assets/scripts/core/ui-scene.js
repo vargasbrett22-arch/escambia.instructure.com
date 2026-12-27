@@ -2542,9 +2542,11 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
 
     this._iconOverlay = null;
     const _iconCounts = Object.assign(
-      { icon: 487, ship: 169, ball: 119, wave: 96, ufo: 149, robot: 68, spider: 70, swing: 43 },
+      { icon: 487, ship: 169, ball: 120, wave: 96, ufo: 149, robot: 68, spider: 70, swing: 43 },
       window.ICON_COUNTS || {}
     );
+    // Keep Ball 120 available even when an older ICON_COUNTS config is loaded.
+    _iconCounts.ball = Math.max(120, Number(_iconCounts.ball) || 0);
     const _makeIconFrames = (prefix, count) =>
       Array.from({ length: count }, (_, i) => `${prefix}_${String(i + 1).padStart(2, "0")}_001.png`);
     const _iconFrameSets = {
