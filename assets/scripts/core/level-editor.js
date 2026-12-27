@@ -8932,7 +8932,17 @@ class LevelEditor {
         .setInteractive();
     this._editorMenuContainer.add(bgDim);
 
+    const stopEditorMenuMusic = () => {
+        if (this._editorMenuMusicAudio) {
+            this._editorMenuMusicAudio.pause();
+            this._editorMenuMusicAudio.currentTime = 0;
+            this._editorMenuMusicAudio = null;
+        }
+        this._editorMenuMusicEnabled = false;
+    };
+
     const returnToLevelView = async (showLoading = false) => {
+        stopEditorMenuMusic();
         this._showEditorPauseMenu(false);
         this._stopEditorPlaytest?.();
 
@@ -8955,6 +8965,7 @@ class LevelEditor {
         { 
             text: "Save and Play", 
             cb: async () => { 
+                stopEditorMenuMusic();
                 this._showEditorPauseMenu(false);
                 this._stopEditorPlaytest?.();
                 if (!this._saveEditorLevel()) return;
@@ -9014,6 +9025,45 @@ class LevelEditor {
         this._buildObjectGrid?.();
     }
 );
+
+    // Optional menu-loop music for the editor, displayed beneath the editor options.
+    const musicY = screenHeight - 125;
+    const musicIcon = this.add.image(80, musicY, "GJ_GameSheet03", "GJ_musicIcon_001.png")
+        .setScale(0.85)
+        .setInteractive();
+    const musicLabel = this.add.bitmapText(125, musicY, "bigFont", "Menu Music", 25)
+        .setOrigin(0, 0.5);
+    this._editorMenuMusicEnabled = false;
+    this._editorMenuMusicAudio = null;
+    this._editorMenuContainer.add([musicIcon, musicLabel]);
+
+    const updateMenuMusicVisual = () => {
+        musicIcon.setAlpha(this._editorMenuMusicEnabled ? 1 : 0.65);
+        musicLabel.setAlpha(this._editorMenuMusicEnabled ? 1 : 0.75);
+    };
+    this._makeCompositeBouncyButton(musicIcon, [musicIcon, musicLabel], 0.85, () => {
+        this._editorMenuMusicEnabled = !this._editorMenuMusicEnabled;
+        if (this._editorMenuMusicEnabled) {
+            if (!this._editorMenuMusicAudio) {
+                this._editorMenuMusicAudio = new Audio("assets/sound/music/menuLoop.mp3");
+                this._editorMenuMusicAudio.loop = true;
+                this._editorMenuMusicAudio.volume = 0.65;
+            }
+            const playResult = this._editorMenuMusicAudio.play();
+            if (playResult && typeof playResult.catch === "function") {
+                playResult.catch((error) => {
+                    console.warn("Could not play editor menu music:", error);
+                    this._editorMenuMusicEnabled = false;
+                    updateMenuMusicVisual();
+                });
+            }
+        } else if (this._editorMenuMusicAudio) {
+            this._editorMenuMusicAudio.pause();
+            this._editorMenuMusicAudio.currentTime = 0;
+        }
+        updateMenuMusicVisual();
+    });
+    updateMenuMusicVisual();
   }
 
 
