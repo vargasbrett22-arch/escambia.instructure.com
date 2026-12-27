@@ -74,13 +74,13 @@
         <key>premultiplyAlpha</key>
         <false/>
         <key>realTextureFileName</key>
-        <string>icons/player_ball_119.png</string>
+        <string>icons/player_ball_119-hd.png</string>
         <key>size</key>
         <string>{146,146}</string>
         <key>smartupdate</key>
         <string></string>
         <key>textureFileName</key>
-        <string>icons/player_ball_119.png</string>
+        <string>icons/player_ball_119-hd.png</string>
     </dict>
 </dict>
 </plist>
