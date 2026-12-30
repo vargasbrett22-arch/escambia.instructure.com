@@ -3852,7 +3852,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           });
         };
         const refreshSelection = () => {
-          const sourceColors = selectedModes.size === 1 ? getModeColors([...selectedModes][0]) : null;
+          const sourceColors = selectedModes.size ? getModeColors([...selectedModes][0]) : null;
           const ids = keys.map((key, i) => {
             const value = sourceColors ? sourceColors[["main", "secondary", "glow"][i]] : window[key];
             const id = gdColors.indexOf(value);
