@@ -3950,17 +3950,19 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           modePreviewTargets.set(mode, { target, baseScaleX, baseScaleY });
           // A dedicated transparent rectangle is more reliable on touch screens
           // than attaching input directly to nested sprite/container previews.
-          const hit = this.add.rectangle(x, y, 104, 112, 0xffffff, 0.001)
+          const hit = this.add.zone(x, y, 104, 112)
             .setOrigin(0.5)
+            .setScrollFactor(0)
             .setInteractive({ useHandCursor: true });
-          hit.on("pointerdown", (pointer, localX, localY, event) => {
-            event?.stopPropagation?.();
+          hit.on("pointerdown", () => {
             if (selectedModes.has(mode)) selectedModes.delete(mode);
             else selectedModes.add(mode);
             refreshModeSelection();
-            applyColors();
+            refreshSelection();
           });
-          previews.add(hit);
+          // Add directly to the popup (not the nested preview container) so
+          // Phaser's input manager can hit-test it consistently on touch devices.
+          popup.add(hit);
         };
         const refreshModeSelection = () => {
           modePreviewTargets.forEach(({ target, baseScaleX, baseScaleY }, mode) => {
