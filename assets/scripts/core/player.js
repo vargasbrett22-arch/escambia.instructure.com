@@ -686,6 +686,10 @@ class PlayerObject {
     return "icon";
   }
   _modeIconColors(mode) {
+    if (!window.iconModeColors) {
+      try { window.iconModeColors = JSON.parse(localStorage.getItem("iconModeColors") || "{}") || {}; }
+      catch (err) { window.iconModeColors = {}; }
+    }
     const saved = window.iconModeColors?.[mode];
     return {
       main: saved?.main ?? window.mainColor,
