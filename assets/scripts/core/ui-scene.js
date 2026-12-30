@@ -2924,11 +2924,12 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
         selectedSegmentedPreview = null;
       };
 
-      const _createSegmentedIconComposite = (tab, pseudoFrame, x, y, maxSize, depth, muted = false) => {
+      const _createSegmentedIconComposite = (tab, pseudoFrame, x, y, maxSize, depth, muted = false, modeColors = null) => {
         const cfg = _segmentedIconConfig[tab];
         const idleFrame = _getSegmentedIdleFrame(tab);
         if (!cfg || !idleFrame) return null;
         const baseName = String(pseudoFrame || `${cfg.fallbackBase}_001.png`).replace(/_001\.png$/, "");
+        const colors = modeColors || { main: window.mainColor, secondary: window.secondaryColor, glow: window.iconGlowColor };
         const container = this.add.container(x, y).setScrollFactor(0).setDepth(depth);
         const parts = [];
         for (const spriteKey of Object.keys(idleFrame)) {
@@ -2951,9 +2952,9 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
             ? (isSpiderLegTag ? 1.8 : 1)
             : ((isRobotLegTag || isRobotArmTag) ? 1.8 : 1);
           const variants = [
-            ...(!muted && window.iconGlowEnabled ? [{ kind: "glow", frame: _selectorVariantFrameName(sourceTexture, "glow"), tint: window.iconGlowColor, z: zValue * 0.1 - 100 }] : []),
-            { kind: "base", frame: sourceTexture, tint: (muted && !window.iconGridColored) ? 0xAFAFAF : window.mainColor, z: zValue * 0.1 },
-            { kind: "overlay", frame: _selectorVariantFrameName(sourceTexture, "overlay"), tint: (muted && !window.iconGridColored) ? 0xffffff : window.secondaryColor, z: zValue * 0.1 - 0.04 },
+            ...(!muted && window.iconGlowEnabled ? [{ kind: "glow", frame: _selectorVariantFrameName(sourceTexture, "glow"), tint: colors.glow, z: zValue * 0.1 - 100 }] : []),
+            { kind: "base", frame: sourceTexture, tint: (muted && !window.iconGridColored) ? 0xAFAFAF : colors.main, z: zValue * 0.1 },
+            { kind: "overlay", frame: _selectorVariantFrameName(sourceTexture, "overlay"), tint: (muted && !window.iconGridColored) ? 0xffffff : colors.secondary, z: zValue * 0.1 - 0.04 },
             { kind: "extra", frame: _selectorVariantFrameName(sourceTexture, "extra"), tint: null, z: zValue * 0.1 + 0.08 }
           ];
           for (const variant of variants) {
@@ -3823,7 +3824,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
                 return;
             }
             if (_isSegmentedIconTab(tab)) {
-              const icon = _createSegmentedIconComposite(tab, frame, x, y, pvSize, 0, false);
+              const icon = _createSegmentedIconComposite(tab, frame, x, y, pvSize, 0, false, getModeColors(tab));
               if (icon) previews.add(icon);
               return;
             }
