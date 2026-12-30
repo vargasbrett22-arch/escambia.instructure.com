@@ -3785,6 +3785,14 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
         this._makeBouncyButton(close, 0.75, () => this._closeIconColorMenu?.());
         const keys = ["mainColor", "secondaryColor", "iconGlowColor"];
         const storageKeys = ["iconMainColor", "iconSecondaryColor", "iconGlowColor"];
+        const modeNames = ["icon", "ship", "ball", "ufo", "wave", "robot", "spider", "swing"];
+        const modeLabels = ["Cube", "Ship", "Ball", "UFO", "Wave", "Robot", "Spider", "Swing"];
+        window.iconModeColors = window.iconModeColors || {};
+        const selectedModes = new Set();
+        const getModeColors = mode => window.iconModeColors[mode] || {
+          main: window.mainColor, secondary: window.secondaryColor, glow: window.iconGlowColor
+        };
+        const saveModeColors = () => localStorage.setItem("iconModeColors", JSON.stringify(window.iconModeColors));
         let activeTab = 0;
         const swatches = new Map();
         const tabButtons = [];
@@ -3805,7 +3813,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
                 img.setScale(Math.min(80 / (img.width || 80), 80 / (img.height || 80)) * 0.85 * previewScale);
                 const glowInfo = getAtlasFrame(this, "player_02_glow_001.png");
                 if (glowInfo && window.iconGlowEnabled) {
-                    const glow = this.add.image(x, y, glowInfo.atlas, glowInfo.frame).setScale(img.displayWidth / 60).setTint(window.iconGlowColor);
+                    const glow = this.add.image(x, y, glowInfo.atlas, glowInfo.frame).setScale(img.displayWidth / 60).setTint(getModeColors(tab).glow);
                     previews.add(glow);
                 }
                 previews.add(img);
@@ -3820,10 +3828,10 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
             if (!base) return;
             const icon = this.add.container(x, y);
             const variants = [
-              ...(window.iconGlowEnabled ? [["_glow_001.png", window.iconGlowColor]] : []),
-              ...(tab === "ufo" ? [["_3_001.png", window.secondaryColor]] : []),
-              ["_2_001.png", window.secondaryColor],
-              ["_001.png", window.mainColor],
+              ...(window.iconGlowEnabled ? [["_glow_001.png", getModeColors(tab).glow]] : []),
+              ...(tab === "ufo" ? [["_3_001.png", getModeColors(tab).secondary]] : []),
+              ["_2_001.png", getModeColors(tab).secondary],
+              ["_001.png", getModeColors(tab).main],
               ["_extra_001.png", null]
             ];
             let baseImg;
@@ -3840,9 +3848,11 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           });
         };
         const refreshSelection = () => {
-          const ids = keys.map(key => {
-            const id = gdColors.indexOf(window[key]);
-            return id === -1 ? (oldColorIDs.get(window[key]) ?? -1) : id;
+          const sourceColors = selectedModes.size === 1 ? getModeColors([...selectedModes][0]) : null;
+          const ids = keys.map((key, i) => {
+            const value = sourceColors ? sourceColors[["main", "secondary", "glow"][i]] : window[key];
+            const id = gdColors.indexOf(value);
+            return id === -1 ? (oldColorIDs.get(value) ?? -1) : id;
           });
           const stacked = new Map();
           for (const i of [activeTab, ...keys.map((_, i) => i).filter(i => i !== activeTab)]) {
@@ -3865,6 +3875,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           if (window.iconGridColored) this._rebuildIconGrid?.();
           refreshIcons();
           refreshSelection();
+          refreshModeSelection();
         };
         if (!this.textures.exists("iconColorSwatch")) {
           const g = this.make.graphics({ x: 0, y: 0, add: false });
@@ -3888,8 +3899,19 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           popup.add(root);
 
           this._makeCompositeBouncyButton(hit, visual, 1, () => {
-            window[keys[activeTab]] = gdColors[id];
-            localStorage.setItem(storageKeys[activeTab], hexadecimalToHex(gdColors[id]));
+            const colorKey = ["main", "secondary", "glow"][activeTab];
+            if (selectedModes.size) {
+              selectedModes.forEach(mode => {
+                const colors = { ...getModeColors(mode), [colorKey]: gdColors[id] };
+                window.iconModeColors[mode] = colors;
+              });
+              saveModeColors();
+            } else {
+              window[keys[activeTab]] = gdColors[id];
+              localStorage.setItem(storageKeys[activeTab], hexadecimalToHex(gdColors[id]));
+              window.iconModeColors = {};
+              localStorage.removeItem("iconModeColors");
+            }
             applyColors();
           });
         };
@@ -3909,6 +3931,31 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           }));
         });
         grayscaleColors.forEach((id, i) => makeSwatch(id, 104 + i * 47, 235));
+        const modeButtons = [];
+        modeNames.forEach((mode, i) => {
+          const x = -350 + i * 100;
+          const root = this.add.container(x, -108);
+          const button = this.add.nineslice(0, 0, "GJ_button04", null, 88, 32, 14, 14, 14, 14).setInteractive();
+          const label = this.add.bitmapText(0, -2, "bigFont", modeLabels[i], 17).setOrigin(0.5);
+          root.add([button, label]);
+          popup.add(root);
+          modeButtons.push({ mode, button, root });
+          this._makeCompositeBouncyButton(button, root, 1, () => {
+            if (selectedModes.has(mode)) selectedModes.delete(mode);
+            else selectedModes.add(mode);
+            refreshModeSelection();
+            applyColors();
+          });
+        });
+        const refreshModeSelection = () => {
+          modeButtons.forEach(({ mode, button, root }) => {
+            const selected = selectedModes.has(mode);
+            button.setTexture(selected ? "GJ_button01" : "GJ_button04");
+            root.setScale(selected ? 1.08 : 1);
+          });
+        };
+        const modeHint = this.add.bitmapText(0, -82, "bigFont", "Select modes · none selected = ALL modes", 16).setOrigin(0.5).setAlpha(0.8);
+        popup.add(modeHint);
         const selectionMarkers = keys.map(() => this.add.image(0, 0, "GJ_GameSheet03", "GJ_select_001.png").setOrigin(0.5).setVisible(false));
         popup.add(selectionMarkers);
         const toggle = this.add.image(-387, 235, "GJ_GameSheet03", window.iconGlowEnabled ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png").setScale(0.55).setInteractive();
