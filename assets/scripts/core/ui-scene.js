@@ -3793,6 +3793,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           catch (err) { window.iconModeColors = {}; }
         }
         const selectedModes = new Set();
+        const modePreviewTargets = new Map();
         const getModeColors = mode => window.iconModeColors[mode] || {
           main: window.mainColor, secondary: window.secondaryColor, glow: window.iconGlowColor
         };
@@ -3806,6 +3807,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
         const refreshIcons = () => {
           if (!this._closeIconColorMenu || !popup.scene || !previews.scene) return;
           previews.removeAll(true);
+          modePreviewTargets.clear();
           tabKeys.forEach((tab, i) => {
             const x = (i - (tabKeys.length - 1) / 2) * 92;
             const frame = _getPreviewFrame(tab);
@@ -3821,11 +3823,15 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
                     previews.add(glow);
                 }
                 previews.add(img);
+                addModePreviewHitArea(tab, x, y, img);
                 return;
             }
             if (_isSegmentedIconTab(tab)) {
               const icon = _createSegmentedIconComposite(tab, frame, x, y, pvSize, 0, false, getModeColors(tab));
-              if (icon) previews.add(icon);
+              if (icon) {
+                previews.add(icon);
+                addModePreviewHitArea(tab, x, y, icon);
+              }
               return;
             }
             const base = getAtlasFrame(this, frame);
@@ -3849,7 +3855,9 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
             }
             if (baseImg) icon.setScale(Math.min(pvSize / (baseImg.width || pvSize), pvSize / (baseImg.height || pvSize)));
             previews.add(icon);
+            addModePreviewHitArea(tab, x, y, icon);
           });
+          refreshModeSelection();
         };
         const refreshSelection = () => {
           const sourceColors = selectedModes.size ? getModeColors([...selectedModes][0]) : null;
@@ -3935,31 +3943,27 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           }));
         });
         grayscaleColors.forEach((id, i) => makeSwatch(id, 104 + i * 47, 235));
-        const modeButtons = [];
-        modeNames.forEach((mode, i) => {
-          const x = -350 + i * 100;
-          const root = this.add.container(x, -108);
-          const button = this.add.nineslice(0, 0, "GJ_button04", null, 88, 32, 14, 14, 14, 14).setInteractive();
-          const label = this.add.bitmapText(0, -2, "bigFont", modeLabels[i], 17).setOrigin(0.5);
-          root.add([button, label]);
-          popup.add(root);
-          modeButtons.push({ mode, button, root });
-          this._makeCompositeBouncyButton(button, root, 1, () => {
+        const addModePreviewHitArea = (mode, x, y, target) => {
+          if (!modeNames.includes(mode)) return;
+          const baseScaleX = target.scaleX || 1;
+          const baseScaleY = target.scaleY || 1;
+          modePreviewTargets.set(mode, { target, baseScaleX, baseScaleY });
+          const hit = this.add.zone(x, y, 78, 88).setInteractive({ useHandCursor: true });
+          hit.on("pointerdown", () => {
             if (selectedModes.has(mode)) selectedModes.delete(mode);
             else selectedModes.add(mode);
             refreshModeSelection();
             applyColors();
           });
-        });
+          previews.add(hit);
+        };
         const refreshModeSelection = () => {
-          modeButtons.forEach(({ mode, button, root }) => {
-            const selected = selectedModes.has(mode);
-            button.setTexture(selected ? "GJ_button01" : "GJ_button04");
-            root.setScale(selected ? 1.08 : 1);
+          modePreviewTargets.forEach(({ target, baseScaleX, baseScaleY }, mode) => {
+            const factor = selectedModes.has(mode) ? 1.12 : 1;
+            target.setScale(baseScaleX * factor, baseScaleY * factor);
+            target.setAlpha(selectedModes.size && !selectedModes.has(mode) ? 0.72 : 1);
           });
         };
-        const modeHint = this.add.bitmapText(0, -82, "bigFont", "Select modes · none selected = ALL modes", 16).setOrigin(0.5).setAlpha(0.8);
-        popup.add(modeHint);
         const selectionMarkers = keys.map(() => this.add.image(0, 0, "GJ_GameSheet03", "GJ_select_001.png").setOrigin(0.5).setVisible(false));
         popup.add(selectionMarkers);
         const toggle = this.add.image(-387, 235, "GJ_GameSheet03", window.iconGlowEnabled ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png").setScale(0.55).setInteractive();
