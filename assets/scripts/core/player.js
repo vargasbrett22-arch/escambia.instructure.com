@@ -675,16 +675,36 @@ class PlayerObject {
       deaths: 0
     };
   }
-  _primaryColor() {
-    return this._invertPlayerColors ? window.secondaryColor : window.mainColor;
+  _activeIconMode() {
+    if (this.p?.isShip) return "ship";
+    if (this.p?.isBall) return "ball";
+    if (this.p?.isWave) return "wave";
+    if (this.p?.isBird || this.p?.isUfo) return "ufo";
+    if (this.p?.isRobot) return "robot";
+    if (this.p?.isSpider) return "spider";
+    if (this.p?.isSwing) return "swing";
+    return "icon";
   }
-  _secondaryColor() {
-    return this._invertPlayerColors ? window.mainColor : window.secondaryColor;
+  _modeIconColors(mode) {
+    const saved = window.iconModeColors?.[mode];
+    return {
+      main: saved?.main ?? window.mainColor,
+      secondary: saved?.secondary ?? window.secondaryColor,
+      glow: saved?.glow ?? window.iconGlowColor
+    };
   }
-  _tintForLayerKind(kind) {
-    if (kind === "base") return this._primaryColor();
-    if (kind === "glow") return window.iconGlowColor;
-    if (kind === "overlay") return this._secondaryColor();
+  _primaryColor(mode = this._activeIconMode()) {
+    const colors = this._modeIconColors(mode);
+    return this._invertPlayerColors ? colors.secondary : colors.main;
+  }
+  _secondaryColor(mode = this._activeIconMode()) {
+    const colors = this._modeIconColors(mode);
+    return this._invertPlayerColors ? colors.main : colors.secondary;
+  }
+  _tintForLayerKind(kind, mode = this._activeIconMode()) {
+    if (kind === "base") return this._primaryColor(mode);
+    if (kind === "glow") return this._modeIconColors(mode).glow;
+    if (kind === "overlay") return this._secondaryColor(mode);
     return null;
   }
   setInvertedColors(inverted) {
@@ -692,42 +712,50 @@ class PlayerObject {
     this._applyPlayerTints();
   }
   _applyPlayerTints() {
+    const modeGroups = [
+      ["icon", this._playerLayers],
+      ["ship", this._shipLayers],
+      ["ball", this._ballLayers],
+      ["wave", this._waveLayers],
+      ["ufo", this._birdLayers],
+      ["robot", this._robotLayers],
+      ["spider", this._spiderLayers],
+      ["swing", this._swingLayers]
+    ];
+    for (const [mode, layers] of modeGroups) {
+      for (const layer of (layers || [])) layer._iconMode = mode;
+    }
     const applyLayer = (layer) => {
       if (!layer?.sprite) return;
       if (layer.sprite._customCubeIcon) {
         layer.sprite.setTint(0xffffff);
         return;
       }
+      const mode = layer._iconMode || this._activeIconMode();
       if (layer.kind === "glow") layer.sprite._glowEnabled = !!window.iconGlowEnabled;
-      const tint = this._tintForLayerKind(layer.kind || "base");
+      const tint = this._tintForLayerKind(layer.kind || "base", mode);
       if (tint !== null && tint !== undefined) layer.sprite.setTint(tint);
       else if (layer.sprite.clearTint) layer.sprite.clearTint();
     };
     for (const layer of (this._allLayers || [])) applyLayer(layer);
-    if (this._playerSpriteLayer?.sprite && !this._playerSpriteLayer.sprite._customCubeIcon) this._playerSpriteLayer.sprite.setTint(this._primaryColor());
+    if (this._playerSpriteLayer?.sprite && !this._playerSpriteLayer.sprite._customCubeIcon) this._playerSpriteLayer.sprite.setTint(this._primaryColor("icon"));
     if (this._playerGlowLayer?.sprite) {
-        this._playerGlowLayer.sprite.setTint(window.iconGlowColor);
-        if (this._playerSpriteLayer?.sprite._customCubeIcon) {
-            this._playerGlowLayer.sprite.setVisible(
-                !!window.iconGlowEnabled &&
-                this._playerSpriteLayer.sprite.visible
-            );
-        }
+      this._playerGlowLayer.sprite.setTint(this._modeIconColors("icon").glow);
+      if (this._playerSpriteLayer?.sprite._customCubeIcon) this._playerGlowLayer.sprite.setVisible(!!window.iconGlowEnabled && this._playerSpriteLayer.sprite.visible);
     }
-    if (this._playerOverlayLayer?.sprite) this._playerOverlayLayer.sprite.setTint(this._secondaryColor());
-    if (this._shipSpriteLayer?.sprite) this._shipSpriteLayer.sprite.setTint(this._primaryColor());
-    if (this._shipGlowLayer?.sprite) this._shipGlowLayer.sprite.setTint(window.iconGlowColor);
-    if (this._shipOverlayLayer?.sprite) this._shipOverlayLayer.sprite.setTint(this._secondaryColor());
-    if (this._ballSpriteLayer?.sprite) this._ballSpriteLayer.sprite.setTint(this._primaryColor());
-    if (this._ballGlowLayer?.sprite) this._ballGlowLayer.sprite.setTint(window.iconGlowColor);
-    if (this._ballOverlayLayer?.sprite) this._ballOverlayLayer.sprite.setTint(this._secondaryColor());
-    if (this._waveSpriteLayer?.sprite) this._waveSpriteLayer.sprite.setTint(this._primaryColor());
-    if (this._waveGlowLayer?.sprite) this._waveGlowLayer.sprite.setTint(window.iconGlowColor);
-    if (this._waveOverlayLayer?.sprite) this._waveOverlayLayer.sprite.setTint(this._secondaryColor());
-    if (this._birdSpriteLayer?.sprite) this._birdSpriteLayer.sprite.setTint(this._primaryColor());
-    if (this._birdGlowLayer?.sprite) this._birdGlowLayer.sprite.setTint(window.iconGlowColor);
-    if (this._birdSecondaryLayer?.sprite) this._birdSecondaryLayer.sprite.setTint(this._secondaryColor());
-    if (this._birdOverlayLayer?.sprite) this._birdOverlayLayer.sprite.setTint(this._secondaryColor());
+    if (this._playerOverlayLayer?.sprite) this._playerOverlayLayer.sprite.setTint(this._secondaryColor("icon"));
+    const explicit = [
+      ["ship", this._shipSpriteLayer, this._shipGlowLayer, this._shipOverlayLayer],
+      ["ball", this._ballSpriteLayer, this._ballGlowLayer, this._ballOverlayLayer],
+      ["wave", this._waveSpriteLayer, this._waveGlowLayer, this._waveOverlayLayer],
+      ["ufo", this._birdSpriteLayer, this._birdGlowLayer, this._birdOverlayLayer]
+    ];
+    for (const [mode, base, glow, overlay] of explicit) {
+      if (base?.sprite) base.sprite.setTint(this._primaryColor(mode));
+      if (glow?.sprite) glow.sprite.setTint(this._modeIconColors(mode).glow);
+      if (overlay?.sprite) overlay.sprite.setTint(this._secondaryColor(mode));
+    }
+    if (this._birdSecondaryLayer?.sprite) this._birdSecondaryLayer.sprite.setTint(this._secondaryColor("ufo"));
     if (this._particleEmitter) this._particleEmitter.tint = this._primaryColor();
     if (this._landEmitter1) this._landEmitter1.tint = this._primaryColor();
     if (this._landEmitter2) this._landEmitter2.tint = this._primaryColor();
