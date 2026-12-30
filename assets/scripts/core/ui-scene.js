@@ -3794,8 +3794,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
         }
         const selectedModes = new Set();
         const modePreviewTargets = new Map();
-        const modePreviewHitZones = [];
-        const getModeColors = mode => window.iconModeColors[mode] || {
+                const getModeColors = mode => window.iconModeColors[mode] || {
           main: window.mainColor, secondary: window.secondaryColor, glow: window.iconGlowColor
         };
         const saveModeColors = () => localStorage.setItem("iconModeColors", JSON.stringify(window.iconModeColors));
@@ -3809,9 +3808,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           if (!this._closeIconColorMenu || !popup.scene || !previews.scene) return;
           previews.removeAll(true);
           modePreviewTargets.clear();
-          for (const oldHit of modePreviewHitZones) oldHit.destroy();
-          modePreviewHitZones.length = 0;
-          tabKeys.forEach((tab, i) => {
+                    tabKeys.forEach((tab, i) => {
             const x = (i - (tabKeys.length - 1) / 2) * 92;
             const frame = _getPreviewFrame(tab);
             if (!frame) return;
@@ -3947,19 +3944,20 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
         });
         grayscaleColors.forEach((id, i) => makeSwatch(id, 104 + i * 47, 235));
         const addModePreviewHitArea = (mode, x, y, target) => {
-          if (!modeNames.includes(mode)) return;
+          if (!modeNames.includes(mode) || !target) return;
           const baseScaleX = target.scaleX || 1;
           const baseScaleY = target.scaleY || 1;
           modePreviewTargets.set(mode, { target, baseScaleX, baseScaleY });
-          const hit = this.add.zone(x, y, 86, 100).setScrollFactor(0).setDepth(155).setInteractive({ useHandCursor: true });
-          hit.on("pointerup", () => {
+          // Make the visible preview itself interactive. Its hit area is centered
+          // on the icon, so it follows the popup's container transform exactly.
+          const hitArea = new Phaser.Geom.Rectangle(-48, -52, 96, 104);
+          target.setInteractive(hitArea, Phaser.Geom.Rectangle.Contains);
+          target.on("pointerdown", () => {
             if (selectedModes.has(mode)) selectedModes.delete(mode);
             else selectedModes.add(mode);
             refreshModeSelection();
             applyColors();
           });
-          popup.add(hit);
-          modePreviewHitZones.push(hit);
         };
         const refreshModeSelection = () => {
           modePreviewTargets.forEach(({ target, baseScaleX, baseScaleY }, mode) => {
