@@ -3948,16 +3948,19 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           const baseScaleX = target.scaleX || 1;
           const baseScaleY = target.scaleY || 1;
           modePreviewTargets.set(mode, { target, baseScaleX, baseScaleY });
-          // Make the visible preview itself interactive. Its hit area is centered
-          // on the icon, so it follows the popup's container transform exactly.
-          const hitArea = new Phaser.Geom.Rectangle(-48, -52, 96, 104);
-          target.setInteractive(hitArea, Phaser.Geom.Rectangle.Contains);
-          target.on("pointerdown", () => {
+          // A dedicated transparent rectangle is more reliable on touch screens
+          // than attaching input directly to nested sprite/container previews.
+          const hit = this.add.rectangle(x, y, 104, 112, 0xffffff, 0.001)
+            .setOrigin(0.5)
+            .setInteractive({ useHandCursor: true });
+          hit.on("pointerdown", (pointer, localX, localY, event) => {
+            event?.stopPropagation?.();
             if (selectedModes.has(mode)) selectedModes.delete(mode);
             else selectedModes.add(mode);
             refreshModeSelection();
             applyColors();
           });
+          previews.add(hit);
         };
         const refreshModeSelection = () => {
           modePreviewTargets.forEach(({ target, baseScaleX, baseScaleY }, mode) => {
