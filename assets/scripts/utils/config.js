@@ -8,6 +8,13 @@ if (window.secondaryColor == null) {
 }
 window.iconGlowColor = parseInt(localStorage.getItem("iconGlowColor") || "7DFF00", 16);
 window.iconGlowEnabled = localStorage.getItem("iconGlowEnabled") === "true";
+// Per-gamemode icon colors are loaded before PlayerObject instances are created.
+try {
+  const savedModeColors = JSON.parse(localStorage.getItem("iconModeColors") || "{}");
+  window.iconModeColors = savedModeColors && typeof savedModeColors === "object" ? savedModeColors : {};
+} catch (err) {
+  window.iconModeColors = {};
+}
 window.currentPlayer = localStorage.getItem("iconCurrentPlayer") || "player_458";
 window.currentShip   = localStorage.getItem("iconCurrentShip")   || "ship_83";
 window.currentBall   = localStorage.getItem("iconCurrentBall")   || "player_ball_104";
