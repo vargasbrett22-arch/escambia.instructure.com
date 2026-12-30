@@ -3787,7 +3787,10 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
         const storageKeys = ["iconMainColor", "iconSecondaryColor", "iconGlowColor"];
         const modeNames = ["icon", "ship", "ball", "ufo", "wave", "robot", "spider", "swing"];
         const modeLabels = ["Cube", "Ship", "Ball", "UFO", "Wave", "Robot", "Spider", "Swing"];
-        window.iconModeColors = window.iconModeColors || {};
+        if (!window.iconModeColors) {
+          try { window.iconModeColors = JSON.parse(localStorage.getItem("iconModeColors") || "{}") || {}; }
+          catch (err) { window.iconModeColors = {}; }
+        }
         const selectedModes = new Set();
         const getModeColors = mode => window.iconModeColors[mode] || {
           main: window.mainColor, secondary: window.secondaryColor, glow: window.iconGlowColor
