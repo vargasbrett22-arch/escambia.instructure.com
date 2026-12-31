@@ -2599,6 +2599,28 @@ if (this.p.isFlying || this.p.isUfo) {
         this._hitboxGraphics.clear();
       }
     }
+    if (window.noRotationEnabled) {
+      const mode = this.p.isFlying
+        ? ((this.p.isPlatformer || this._scene?._platformerMode) ? "jetpack" : "ship")
+        : this.p.isBall ? "ball"
+        : this.p.isUfo ? "ufo"
+        : this.p.isWave ? "wave"
+        : this.p.isRobot ? "robot"
+        : this.p.isSpider ? "spider"
+        : this.p.isSwing ? "swing"
+        : "cube";
+      if (window.noRotationModes?.[mode] !== false) {
+        for (const layer of (this._allLayers || [])) {
+          if (layer?.sprite) layer.sprite.rotation = 0;
+        }
+        for (const layer of (this._spiderLayers || [])) {
+          if (layer?.sprite) layer.sprite.rotation = 0;
+        }
+        for (const layer of (this._robotLayers || [])) {
+          if (layer?.sprite) layer.sprite.rotation = 0;
+        }
+      }
+    }
   }
   _setGamemodeFlyBounds(...args) {
     if (this._scene?._isDual) return;
