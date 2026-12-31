@@ -1190,6 +1190,8 @@ class GameScene extends UIScene {
         noclip: window.noClip,
         showPercentage: window.showPercentage,
         percentDecimals: window.percentageDecimals,
+        noRotationEnabled: !!window.noRotationEnabled,
+        noRotationModes: window.noRotationModes || { cube: true, ship: true, jetpack: true, ball: true, ufo: true, wave: true, robot: true, spider: true, swing: true },
         showHitboxes: window.showHitboxes,
         startPosSwitcher: window.startPosSwitcher,
         smartStartPos: window.smartStartPos,
@@ -1229,6 +1231,8 @@ class GameScene extends UIScene {
         noclip: false,
         showPercentage: true,
         percentDecimals: false,
+        noRotationEnabled: false,
+        noRotationModes: { cube: true, ship: true, jetpack: true, ball: true, ufo: true, wave: true, robot: true, spider: true, swing: true },
         showHitboxes: false,
         startPosSwitcher: false,
         smartStartPos: false,
@@ -1264,6 +1268,12 @@ class GameScene extends UIScene {
     window.noClip = data.noclip;
     window.showPercentage = data.showPercentage;
     window.percentageDecimals = data.percentDecimals;
+    window.noRotationEnabled = !!data.noRotationEnabled;
+    window.noRotationModes = {
+      cube: true, ship: true, jetpack: true, ball: true, ufo: true,
+      wave: true, robot: true, spider: true, swing: true,
+      ...(data.noRotationModes && typeof data.noRotationModes === "object" ? data.noRotationModes : {})
+    };
     window.showHitboxes = data.showHitboxes;
     window.startPosSwitcher = data.startPosSwitcher;
     window.smartStartPos = !!data.smartStartPos;
