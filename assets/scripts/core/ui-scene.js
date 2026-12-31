@@ -5288,7 +5288,7 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
           "Enable Orb Guide": "Enables extra indicators on orbs.",
           "Practice Music Bypass": "Plays normal mode music in practice mode.",
           "Show Percentage": "Shows the percentage you are at in a level.",
-          "Percentage Decimals": "Shows decimals in level progress.",
+          "No Rotation": "Stops the selected player gamemode icons from rotating while keeping gameplay physics unchanged.",
           "Startpos Switcher": "Switches between start positions in a level.",
           "Progress Bar": "Shows a progress bar at the top of the screen.",
           "Smart StartPos": "Sets the mode, size, speed and gravity of start positions to match the level.",
@@ -5522,14 +5522,61 @@ this._menuFsBtn = this.add.image(33, 33, "GJ_WebSheet", _0x28fa5b ? "toggleFulls
               "Show Percentage"
           );
 
-          createToggle(container, column1X, startY + spacingY, "Percentage Decimals",
-              () => window.percentageDecimals,
-              (v) => window.percentageDecimals = v,
+          createToggle(container, column1X, startY + spacingY, "No Rotation",
+              () => !!window.noRotationEnabled,
+              (v) => { window.noRotationEnabled = !!v; },
               undefined,
               undefined,
               true,
-              "Percentage Decimals"
+              "No Rotation"
           );
+
+          let noRotationPopup = null;
+          const openNoRotationModes = () => {
+            if (noRotationPopup?.active) return;
+            noRotationPopup = this.add.container(0, 0).setDepth(500);
+            innerContainer.add(noRotationPopup);
+            const modeDim = this.add.rectangle(0, 0, screenWidth, screenHeight, 0x000000, 0.78).setInteractive();
+            const modePanel = this._drawScale9(0, 0, 730, 410, "GJ_square67", corner, 16777215, 1);
+            noRotationPopup.add([modeDim, modePanel]);
+            const heading = this.add.bitmapText(0, -170, "bigFont", "NO ROTATION MODES", 31).setOrigin(0.5);
+            const close = this.add.image(330, -174, "GJ_WebSheet", "GJ_closeBtn_001.png").setScale(0.68).setInteractive();
+            noRotationPopup.add([heading, close]);
+            this._makeBouncyButton(close, 0.68, () => {
+              noRotationPopup?.destroy();
+              noRotationPopup = null;
+            });
+            const modeDefs = [
+              ["cube", "Cube"], ["ship", "Ship"],
+              ["jetpack", "Jetpack"], ["ball", "Ball"],
+              ["ufo", "UFO"], ["wave", "Wave"],
+              ["robot", "Robot"], ["spider", "Spider"],
+              ["swing", "Swing"]
+            ];
+            modeDefs.forEach(([key, label], index) => {
+              const col = index % 2;
+              const row = Math.floor(index / 2);
+              createToggle(
+                noRotationPopup,
+                col === 0 ? -170 : 190,
+                -105 + row * 62,
+                label,
+                () => window.noRotationModes?.[key] !== false,
+                (value) => {
+                  if (!window.noRotationModes) window.noRotationModes = {};
+                  window.noRotationModes[key] = !!value;
+                },
+                null,
+                24,
+                false,
+                null
+              );
+            });
+          };
+          const modeButton = this.add.bitmapText(column1X + 185, startY + spacingY, "bigFont", "MODES", 20)
+            .setOrigin(0, 0.5).setInteractive({ useHandCursor: true });
+          container.add(modeButton);
+          this._makeBouncyButton(modeButton, 1, openNoRotationModes);
 
           createToggle(container, column1X, startY + (spacingY * 2), "Progress Bar",
               () => window.progressBar,
