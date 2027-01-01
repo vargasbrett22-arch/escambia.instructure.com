@@ -727,9 +727,12 @@ class GameScene extends UIScene {
     this._player.setShipVisible(false);
     this._player.setBallVisible(false);
     this._createMenuUI();
-    this._geodeMenuButton = this.add.image(screenWidth - 75, screenHeight - 72, "geodeLoaderButton")
-      .setScrollFactor(0).setDepth(30).setScale(113 / 233).setInteractive();
-    this._makeBouncyButton(this._geodeMenuButton, 113 / 233, () => {
+    const geodeButtonScale = 0.34;
+    const geodeButtonX = Math.min(screenWidth - 42, (this._menuNewgroundsBtn?.x || screenWidth - 150) + 88);
+    const geodeButtonY = this._menuNewgroundsBtn?.y || screenHeight - 90;
+    this._geodeMenuButton = this.add.image(geodeButtonX, geodeButtonY, "geodeLoaderButton")
+      .setScrollFactor(0).setDepth(30).setScale(geodeButtonScale).setInteractive();
+    this._makeBouncyButton(this._geodeMenuButton, geodeButtonScale, () => {
       if (this._menuActive && !this._geodeLoaderMenu) this._openGeodeLoaderMenu();
     });
     this._spaceWasDown = false;
@@ -1645,34 +1648,56 @@ class GameScene extends UIScene {
     objects.push(modsListFill);
     installedTabObjects.push(modsListFill);
 
-    const modsListFillIcon = this.add.image(modsListFillLeft + 13.5, modsListFillTop + modsListFillHeight / 2 - 0.5,
-      "geodeLogoSheet_uhd", "geode-logo.png")
-      .setScrollFactor(0).setDepth(202.5).setOrigin(0, 0.5).setScale(40 / 336);
+    const rowCenterY = modsListFillTop + modsListFillHeight / 2;
+    const modsListFillIcon = this.add.image(modsListFillLeft + 13.5, rowCenterY,
+      "rcg21DevLogo")
+      .setScrollFactor(0).setDepth(202.5).setOrigin(0, 0.5).setScale(0.11);
     objects.push(modsListFillIcon);
     installedTabObjects.push(modsListFillIcon);
 
     const modsListFillTextX = modsListFillIcon.x + modsListFillIcon.displayWidth + 24;
-    const modsListFillNameLabel = this.add.bitmapText(modsListFillTextX - 4, modsListFillTop + modsListFillHeight / 2 - 14.5,
-      "bigFont", "Geode", 24)
+    const modsListFillNameLabel = this.add.bitmapText(modsListFillTextX - 4, rowCenterY - 14.5,
+      "bigFont", "Creator Physics", 24)
       .setScrollFactor(0).setDepth(202.5).setOrigin(0, 0.5).setLetterSpacing(-1.5);
     objects.push(modsListFillNameLabel);
     installedTabObjects.push(modsListFillNameLabel);
 
-    const modsListFillDevLabel = this.add.bitmapText(modsListFillTextX - 4, modsListFillTop + modsListFillHeight / 2 + 10,
-      "goldFont", "Geode Team", 19)
+    const modsListFillDevLabel = this.add.bitmapText(modsListFillTextX - 4, rowCenterY + 10,
+      "goldFont", "RCG21", 19)
       .setScrollFactor(0).setDepth(202.5).setOrigin(0, 0.5);
     objects.push(modsListFillDevLabel);
     installedTabObjects.push(modsListFillDevLabel);
 
-    const modsListFillVersionLabel = this.add.bitmapText(
-      modsListFillNameLabel.x + modsListFillNameLabel.width + 7.5,
-      modsListFillTop + modsListFillHeight / 2 - 14.5,
-      "bigFont", "vWEB", 18)
-      .setScrollFactor(0).setDepth(202.5).setOrigin(0, 0.5).setTint(0x70EB29);
-    objects.push(modsListFillVersionLabel);
-    installedTabObjects.push(modsListFillVersionLabel);
-
-    const bottomBorder = this.add.image(panelCX, 574,
+    const physicsEnabled = () => !!window.WD_CREATOR_PHYSICS?.enabled;
+    const physicsToggleX = modsListFillLeft + modsListFillWidth - 38;
+    const physicsToggleGfx = this.add.graphics().setScrollFactor(0).setDepth(204);
+    objects.push(physicsToggleGfx);
+    installedTabObjects.push(physicsToggleGfx);
+    const physicsToggleLabel = this.add.bitmapText(physicsToggleX, rowCenterY, "bigFont", "", 28)
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5);
+    objects.push(physicsToggleLabel);
+    installedTabObjects.push(physicsToggleLabel);
+    const physicsToggleHit = this.add.zone(physicsToggleX, rowCenterY, 48, 48)
+      .setScrollFactor(0).setDepth(206).setInteractive({ useHandCursor: true });
+    objects.push(physicsToggleHit);
+    installedTabObjects.push(physicsToggleHit);
+    const drawPhysicsToggle = () => {
+      const enabled = physicsEnabled();
+      physicsToggleGfx.clear();
+      physicsToggleGfx.fillStyle(enabled ? 0x67D82B : 0x55301F, 1);
+      physicsToggleGfx.fillRoundedRect(physicsToggleX - 17, rowCenterY - 17, 34, 34, 6);
+      physicsToggleGfx.lineStyle(3, 0xFFFFFF, 1);
+      physicsToggleGfx.strokeRoundedRect(physicsToggleX - 17, rowCenterY - 17, 34, 34, 6);
+      physicsToggleLabel.setText(enabled ? "✓" : "");
+      physicsToggleLabel.setTint(0xFFFFFF);
+    };
+    drawPhysicsToggle();
+    this._makeBouncyButton(physicsToggleHit, 1, () => {
+      const nextEnabled = !physicsEnabled();
+      window.WD_CREATOR_PHYSICS?.setEnabled(nextEnabled);
+      drawPhysicsToggle();
+    }, () => this._menuActive && !!this._geodeLoaderMenu && activeTab === tabActive);
+        const bottomBorder = this.add.image(panelCX, 574,
       "geodeApiSheet_uhd", "mods-list-bottom-gd.png")
       .setScrollFactor(0).setDepth(203).setOrigin(0.5).setScale(0.5);
     objects.push(bottomBorder);
