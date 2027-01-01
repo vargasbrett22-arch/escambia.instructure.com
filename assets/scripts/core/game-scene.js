@@ -1480,7 +1480,7 @@ class GameScene extends UIScene {
 
     const insideFillBtn = this.add.image(insideFillLeft + insideFillWidth + 38,
       insideFillBottom - insideFillHeight / 2, "geodeGJButton02")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(1).setInteractive();
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(2).setInteractive();
     objects.push(insideFillBtn);
 
     const insideFillBtnIcon = this.add.image(insideFillBtn.x, insideFillBtn.y,
@@ -1488,11 +1488,11 @@ class GameScene extends UIScene {
       .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.46);
     objects.push(insideFillBtnIcon);
 
-    this._makeCompositeBouncyButton(insideFillBtn, [insideFillBtn, insideFillBtnIcon], 1, () => {},
+    this._makeCompositeBouncyButton(insideFillBtn, [insideFillBtn, insideFillBtnIcon], 2, () => {},
       () => this._menuActive && !!this._geodeLoaderMenu);
 
     const filterBtn = this.add.image(insideFillBtn.x + 45, insideFillBtn.y, "geodeGJButton01")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(1).setInteractive();
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(2).setInteractive();
     objects.push(filterBtn);
 
     const filterBtnIcon = this.add.image(filterBtn.x, filterBtn.y,
@@ -1500,11 +1500,11 @@ class GameScene extends UIScene {
       .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.46);
     objects.push(filterBtnIcon);
 
-    this._makeCompositeBouncyButton(filterBtn, [filterBtn, filterBtnIcon], 1, () => {},
+    this._makeCompositeBouncyButton(filterBtn, [filterBtn, filterBtnIcon], 2, () => {},
       () => this._menuActive && !!this._geodeLoaderMenu);
 
     const deleteBtn = this.add.image(filterBtn.x + 45, filterBtn.y, "geodeGJButton01")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(1).setInteractive().setAlpha(90 / 255);
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(2).setInteractive().setAlpha(90 / 255);
     objects.push(deleteBtn);
 
     const deleteBtnIcon = this.add.image(deleteBtn.x, deleteBtn.y,
@@ -1512,7 +1512,7 @@ class GameScene extends UIScene {
       .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.5).setAlpha(90 / 255);
     objects.push(deleteBtnIcon);
 
-    this._makeCompositeBouncyButton(deleteBtn, [deleteBtn, deleteBtnIcon], 1, () => {},
+    this._makeCompositeBouncyButton(deleteBtn, [deleteBtn, deleteBtnIcon], 2, () => {},
       () => this._menuActive && !!this._geodeLoaderMenu);
 
     const tabScale = 0.45;
