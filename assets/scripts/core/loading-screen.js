@@ -283,6 +283,12 @@ class BootScene extends Phaser.Scene {
       this.load.atlas("SecretSheet", "assets/ui-graphics/sheets/SecretSheet.png", "assets/ui-graphics/sheets/SecretSheet.json");
       this.load.atlas("GJ_GameSheet03", "assets/ui-graphics/sheets/GJ_GameSheet03.png", "assets/ui-graphics/sheets/GJ_GameSheet03.json");
       this.load.image("geodeLoaderButton", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode-loader-button.png");
+      this.load.image("rcg21DevLogo", "https://raw.githubusercontent.com/rhncg/menu-physics/refs/heads/master/logo.png");
+      for (let buttonIndex = 1; buttonIndex <= 6; buttonIndex++) {
+        const buttonNumber = String(buttonIndex).padStart(2, "0");
+        this.load.image("geodeGJButton" + buttonNumber,
+          "https://raw.githubusercontent.com/TheBlehLollipop/Lollipop-Mod/main/assets/GJ_buttons/GJ_button_" + buttonNumber + "-uhd.png");
+      }
       this.load.atlas("geodeApiSheet_uhd", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/APISheet-uhd-packed.png", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/APISheet-uhd-converted.json");
       this.load.atlas("geodeBlankSheet_uhd", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/BlankSheet-uhd-packed.png", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/BlankSheet-uhd-converted.json");
       this.load.atlas("geodeLogoSheet_uhd", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/LogoSheet-uhd-packed.png", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/LogoSheet-uhd-converted.json");
