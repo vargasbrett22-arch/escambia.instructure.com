@@ -1475,7 +1475,7 @@ class GameScene extends UIScene {
     objects.push(insideFillLabel);
 
     const insideFillBtn = this.add.image(insideFillLeft + insideFillWidth + 38,
-      insideFillBottom - insideFillHeight / 2, "GJ_button01_uhd")
+      insideFillBottom - insideFillHeight / 2, "GJ_button01")
       .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.24).setInteractive();
     objects.push(insideFillBtn);
 
@@ -1487,7 +1487,7 @@ class GameScene extends UIScene {
     this._makeCompositeBouncyButton(insideFillBtn, [insideFillBtn, insideFillBtnIcon], 0.24, () => {},
       () => this._menuActive && !!this._geodeLoaderMenu);
 
-    const filterBtn = this.add.image(insideFillBtn.x + 45, insideFillBtn.y, "GJ_button01_uhd")
+    const filterBtn = this.add.image(insideFillBtn.x + 45, insideFillBtn.y, "GJ_button01")
       .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.24).setInteractive();
     objects.push(filterBtn);
 
@@ -1499,7 +1499,7 @@ class GameScene extends UIScene {
     this._makeCompositeBouncyButton(filterBtn, [filterBtn, filterBtnIcon], 0.24, () => {},
       () => this._menuActive && !!this._geodeLoaderMenu);
 
-    const deleteBtn = this.add.image(filterBtn.x + 45, filterBtn.y, "GJ_button01_uhd")
+    const deleteBtn = this.add.image(filterBtn.x + 45, filterBtn.y, "GJ_button01")
       .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.24).setInteractive().setAlpha(90 / 255);
     objects.push(deleteBtn);
 
@@ -1570,7 +1570,7 @@ class GameScene extends UIScene {
     objects.push(recentTabContent);
 
     const installedTabButton = this.add.image(tabActive.x - tabActive.displayWidth / 2 - 19.5, tabActive.y + 175,
-      "GJ_button01_uhd")
+      "GJ_button01")
       .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.26).setInteractive();
     objects.push(installedTabButton);
 
@@ -1580,7 +1580,7 @@ class GameScene extends UIScene {
     objects.push(gridViewIcon);
 
     const extendedTabButton = this.add.image(installedTabButton.x, installedTabButton.y - 44,
-      "GJ_button01_uhd")
+      "GJ_button01")
       .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.26).setInteractive();
     objects.push(extendedTabButton);
 
@@ -1590,7 +1590,7 @@ class GameScene extends UIScene {
     objects.push(extendedIcon);
 
     const smallModeTabButton = this.add.image(extendedTabButton.x, extendedTabButton.y - 44,
-      "GJ_button02_uhd")
+      "GJ_button02")
       .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.26).setInteractive();
     objects.push(smallModeTabButton);
 
@@ -1608,8 +1608,8 @@ class GameScene extends UIScene {
     let activeModeButton = smallModeTabButton;
     const selectModeButton = (btn) => {
       if (btn === activeModeButton) return;
-      activeModeButton.setTexture("GJ_button01_uhd");
-      btn.setTexture("GJ_button02_uhd");
+      activeModeButton.setTexture("GJ_button01");
+      btn.setTexture("GJ_button02");
       activeModeButton = btn;
     };
     for (const btn of modeButtons) {
