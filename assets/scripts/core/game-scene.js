@@ -1645,6 +1645,20 @@ class GameScene extends UIScene {
     const geodeRowY = modsListFillTop + 43;
     const physicsRowY = geodeRowY + 91;
 
+    // Subtle rounded shading behind each installed mod entry.
+    const modRowShade = this.add.graphics().setScrollFactor(0).setDepth(202);
+    modRowShade.fillStyle(0x3A302B, 0.42);
+    [geodeRowY, physicsRowY, physicsRowY + 91].forEach((rowY) => {
+      modRowShade.fillRoundedRect(
+        modsListFillLeft + 7,
+        rowY - 40,
+        modsListFillWidth - 14,
+        80,
+        10
+      );
+    });
+    objects.push(modRowShade);
+
     // Geode is a separate installed mod and does not use the physics toggle.
     const geodeIcon = this.add.image(modsListFillLeft + 20, geodeRowY,
       "geodeLogoSheet_uhd", "geode-logo.png")
