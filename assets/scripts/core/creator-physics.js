@@ -211,26 +211,46 @@
     };
   }
 
+  const activeScenes = new Set();
   const originalCreateMenuUI = UIScene.prototype._createMenuUI;
   if (typeof originalCreateMenuUI !== "function") {
     console.warn("[Web Dashers Creator Physics] UIScene._createMenuUI not found.");
     return;
   }
 
+  let enabled = localStorage.getItem("wd_creatorPhysicsEnabled") === "true";
+  window.WD_CREATOR_PHYSICS = {
+    get enabled() { return enabled; },
+    setEnabled(value) {
+      enabled = !!value;
+      localStorage.setItem("wd_creatorPhysicsEnabled", String(enabled));
+      for (const scene of activeScenes) {
+        if (!scene?.sys?.isActive?.()) continue;
+        if (!enabled) {
+          scene._wdCreatorPhysics?.cleanup?.();
+          scene._wdCreatorPhysics = null;
+        } else if (scene._creatorMenuOpen) {
+          attachPhysics(scene);
+        }
+      }
+      return enabled;
+    }
+  };
+
   UIScene.prototype._createMenuUI = function (...args) {
     const result = originalCreateMenuUI.apply(this, args);
+    activeScenes.add(this);
     const originalOpenCreatorMenu = this._openCreatorMenu;
     if (typeof originalOpenCreatorMenu === "function" && !this._wdPhysicsOpenWrapped) {
       this._wdPhysicsOpenWrapped = true;
       this._openCreatorMenu = (...openArgs) => {
         const opened = originalOpenCreatorMenu.apply(this, openArgs);
-        // The menu creates its button sprites synchronously.
-        attachPhysics(this);
+        if (window.WD_CREATOR_PHYSICS.enabled) attachPhysics(this);
         return opened;
       };
     }
     return result;
   };
 
-  console.info("[Web Dashers Creator Physics] JavaScript physics loaded.");
+  console.info("[Web Dashers Creator Physics] Toggle-ready; currently " + (enabled ? "enabled." : "disabled."));
 })();
