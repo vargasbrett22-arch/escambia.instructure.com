@@ -727,12 +727,15 @@ class GameScene extends UIScene {
     this._player.setShipVisible(false);
     this._player.setBallVisible(false);
     this._createMenuUI();
-    const geodeButtonScale = 0.34;
     const geodeButtonX = Math.min(screenWidth - 42, (this._menuNewgroundsBtn?.x || screenWidth - 150) + 88);
     const geodeButtonY = this._menuNewgroundsBtn?.y || screenHeight - 90;
-    this._geodeMenuButton = this.add.image(geodeButtonX, geodeButtonY, "geodeLogoSheet_uhd", "geode-logo.png")
-      .setScrollFactor(0).setDepth(30).setDisplaySize(66, 66).setInteractive();
-    this._makeBouncyButton(this._geodeMenuButton, 66 / Math.max(this._geodeMenuButton.width, this._geodeMenuButton.height), () => {
+    this._geodeMenuButton = this.add.image(geodeButtonX, geodeButtonY, "geodeLoaderButton")
+      .setScrollFactor(0).setDepth(30)
+      .setScale(66 / Math.max(this.textures.get("geodeLoaderButton").getSourceImage().width,
+        this.textures.get("geodeLoaderButton").getSourceImage().height))
+      .setInteractive();
+    this._makeBouncyButton(this._geodeMenuButton,
+      66 / Math.max(this._geodeMenuButton.width, this._geodeMenuButton.height), () => {
       if (this._menuActive && !this._geodeLoaderMenu) this._openGeodeLoaderMenu();
     });
     this._spaceWasDown = false;
@@ -1478,8 +1481,8 @@ class GameScene extends UIScene {
     objects.push(insideFillLabel);
 
     const insideFillBtn = this.add.image(insideFillLeft + insideFillWidth + 38,
-      insideFillBottom - insideFillHeight / 2, "GJ_button01")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.24).setInteractive();
+      insideFillBottom - insideFillHeight / 2, "geodeGJButton01")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.06).setInteractive();
     objects.push(insideFillBtn);
 
     const insideFillBtnIcon = this.add.image(insideFillBtn.x, insideFillBtn.y,
@@ -1487,11 +1490,11 @@ class GameScene extends UIScene {
       .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.46);
     objects.push(insideFillBtnIcon);
 
-    this._makeCompositeBouncyButton(insideFillBtn, [insideFillBtn, insideFillBtnIcon], 0.24, () => {},
+    this._makeCompositeBouncyButton(insideFillBtn, [insideFillBtn, insideFillBtnIcon], 0.06, () => {},
       () => this._menuActive && !!this._geodeLoaderMenu);
 
-    const filterBtn = this.add.image(insideFillBtn.x + 45, insideFillBtn.y, "GJ_button01")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.24).setInteractive();
+    const filterBtn = this.add.image(insideFillBtn.x + 45, insideFillBtn.y, "geodeGJButton01")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.06).setInteractive();
     objects.push(filterBtn);
 
     const filterBtnIcon = this.add.image(filterBtn.x, filterBtn.y,
@@ -1499,11 +1502,11 @@ class GameScene extends UIScene {
       .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.46);
     objects.push(filterBtnIcon);
 
-    this._makeCompositeBouncyButton(filterBtn, [filterBtn, filterBtnIcon], 0.24, () => {},
+    this._makeCompositeBouncyButton(filterBtn, [filterBtn, filterBtnIcon], 0.06, () => {},
       () => this._menuActive && !!this._geodeLoaderMenu);
 
-    const deleteBtn = this.add.image(filterBtn.x + 45, filterBtn.y, "GJ_button01")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.24).setInteractive().setAlpha(90 / 255);
+    const deleteBtn = this.add.image(filterBtn.x + 45, filterBtn.y, "geodeGJButton01")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.06).setInteractive().setAlpha(90 / 255);
     objects.push(deleteBtn);
 
     const deleteBtnIcon = this.add.image(deleteBtn.x, deleteBtn.y,
@@ -1511,7 +1514,7 @@ class GameScene extends UIScene {
       .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.5).setAlpha(90 / 255);
     objects.push(deleteBtnIcon);
 
-    this._makeCompositeBouncyButton(deleteBtn, [deleteBtn, deleteBtnIcon], 0.24, () => {},
+    this._makeCompositeBouncyButton(deleteBtn, [deleteBtn, deleteBtnIcon], 0.06, () => {},
       () => this._menuActive && !!this._geodeLoaderMenu);
 
     const tabScale = 0.45;
@@ -1573,8 +1576,8 @@ class GameScene extends UIScene {
     objects.push(recentTabContent);
 
     const installedTabButton = this.add.image(tabActive.x - tabActive.displayWidth / 2 - 19.5, tabActive.y + 175,
-      "GJ_button01")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.26).setInteractive();
+      "geodeGJButton01")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.065).setInteractive();
     objects.push(installedTabButton);
 
     const gridViewIcon = this.add.image(installedTabButton.x, installedTabButton.y,
@@ -1583,8 +1586,8 @@ class GameScene extends UIScene {
     objects.push(gridViewIcon);
 
     const extendedTabButton = this.add.image(installedTabButton.x, installedTabButton.y - 44,
-      "GJ_button01")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.26).setInteractive();
+      "geodeGJButton01")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.065).setInteractive();
     objects.push(extendedTabButton);
 
     const extendedIcon = this.add.image(extendedTabButton.x, extendedTabButton.y,
@@ -1593,8 +1596,8 @@ class GameScene extends UIScene {
     objects.push(extendedIcon);
 
     const smallModeTabButton = this.add.image(extendedTabButton.x, extendedTabButton.y - 44,
-      "GJ_button02")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.26).setInteractive();
+      "geodeGJButton02")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.065).setInteractive();
     objects.push(smallModeTabButton);
 
     const smallModeIcon = this.add.image(smallModeTabButton.x, smallModeTabButton.y,
@@ -1611,13 +1614,13 @@ class GameScene extends UIScene {
     let activeModeButton = smallModeTabButton;
     const selectModeButton = (btn) => {
       if (btn === activeModeButton) return;
-      activeModeButton.setTexture("GJ_button01");
-      btn.setTexture("GJ_button02");
+      activeModeButton.setTexture("geodeGJButton01");
+      btn.setTexture("geodeGJButton02");
       activeModeButton = btn;
     };
     for (const btn of modeButtons) {
       const icon = modeButtonIcon.get(btn);
-      this._makeCompositeBouncyButton(btn, [btn, icon], 0.26, () => selectModeButton(btn),
+      this._makeCompositeBouncyButton(btn, [btn, icon], 0.065, () => selectModeButton(btn),
         () => this._menuActive && !!this._geodeLoaderMenu && btn !== activeModeButton);
     }
 
@@ -1689,17 +1692,17 @@ class GameScene extends UIScene {
     const physicsToggleX = modsListFillLeft + modsListFillWidth - 48;
     const physicsToggle = this.add.image(physicsToggleX, physicsRowY,
       "GJ_GameSheet03", physicsEnabled() ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png")
-      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setDisplaySize(76, 76);
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5);
     objects.push(physicsToggle);
     installedTabObjects.push(physicsToggle);
-    const physicsToggleHit = this.add.zone(physicsToggleX, physicsRowY, 76, 76)
+    const physicsToggleHit = this.add.zone(physicsToggleX, physicsRowY, 70, 70)
       .setScrollFactor(0).setDepth(206).setInteractive({ useHandCursor: true });
     objects.push(physicsToggleHit);
     installedTabObjects.push(physicsToggleHit);
     const drawPhysicsToggle = () => {
       physicsToggle.setTexture("GJ_GameSheet03",
         physicsEnabled() ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png");
-      physicsToggle.setDisplaySize(76, 76);
+      physicsToggle;
     };
     drawPhysicsToggle();
     this._makeBouncyButton(physicsToggleHit, 1, () => {
@@ -1726,10 +1729,10 @@ class GameScene extends UIScene {
     const friendsToggleX = modsListFillLeft + modsListFillWidth - 48;
     const friendsToggle = this.add.image(friendsToggleX, friendsRowY, "GJ_GameSheet03",
       friendsEnabled() ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png")
-      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setDisplaySize(76, 76);
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5);
     objects.push(friendsToggle);
     installedTabObjects.push(friendsToggle);
-    const friendsToggleHit = this.add.zone(friendsToggleX, friendsRowY, 76, 76)
+    const friendsToggleHit = this.add.zone(friendsToggleX, friendsRowY, 70, 70)
       .setScrollFactor(0).setDepth(206).setInteractive({ useHandCursor: true });
     objects.push(friendsToggleHit);
     installedTabObjects.push(friendsToggleHit);
