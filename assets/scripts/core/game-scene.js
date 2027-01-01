@@ -727,6 +727,11 @@ class GameScene extends UIScene {
     this._player.setShipVisible(false);
     this._player.setBallVisible(false);
     this._createMenuUI();
+    this._geodeMenuButton = this.add.image(screenWidth - 75, screenHeight - 72, "geodeLoaderButton")
+      .setScrollFactor(0).setDepth(30).setScale(113 / 233).setInteractive();
+    this._makeBouncyButton(this._geodeMenuButton, 113 / 233, () => {
+      if (this._menuActive && !this._geodeLoaderMenu) this._openGeodeLoaderMenu();
+    });
     this._spaceWasDown = false;
     this._leftKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.LEFT);
     this._rightKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.RIGHT);
@@ -1379,6 +1384,359 @@ class GameScene extends UIScene {
     return nextMode;
   }
 
+  _openGeodeLoaderMenu() {
+    if (this._geodeLoaderMenu) return;
+    this._geodeLoaderMenu = true;
+    const sw = screenWidth;
+    const sh = screenHeight;
+    const objects = [];
+
+    const fadeIn = this.add.graphics().setScrollFactor(0).setDepth(300);
+    fadeIn.fillStyle(0x000000, 1);
+    fadeIn.fillRect(0, 0, sw, sh);
+    this.tweens.add({ targets: fadeIn, alpha: 0, duration: 280, ease: "Linear",
+      onComplete: () => fadeIn.destroy() });
+
+    const bgGfx = this.add.graphics().setScrollFactor(0).setDepth(200);
+    const steps = 80;
+    for (let i = 0; i < steps; i++) {
+      const t = i / (steps - 1);
+      const r = 0;
+      const g = Math.round(0x66 * (1 - t) + 0x33 * t);
+      const b = Math.round(0xff * (1 - t) + 0x99 * t);
+      bgGfx.fillStyle((r << 16) | (g << 8) | b, 1);
+      bgGfx.fillRect(0, Math.floor(i * sh / steps), sw, Math.ceil(sh / steps) + 1);
+    }
+    objects.push(bgGfx);
+
+    const blocker = this.add.zone(sw / 2, sh / 2, sw, sh)
+      .setScrollFactor(0).setDepth(200).setInteractive();
+    objects.push(blocker);
+
+    const panelW  = 712;
+    const panelH  = 460;
+    const panelCX = sw / 2;
+    const panelCY = sh / 2;
+    const panelBg = this.add.rectangle(panelCX, panelCY + 10, panelW, panelH, 0xA8552C)
+      .setScrollFactor(0).setDepth(201).setOrigin(0.5);
+    objects.push(panelBg);
+
+    const listLeft = panelCX - panelW / 2;
+
+    // Anchored by its left edge (fixed at the same spot the old right-edge anchor's
+    // left edge landed on: listLeft+4 minus its old 32px display width), so widening
+    // its width grows it rightward toward the panel instead of jumping position.
+    const sideGapWidth = 40;
+    const sideFrame = this.textures.getFrame("geodeApiSheet_uhd", "mods-list-side-gd.png");
+    const sideScaleY = sideFrame ? (panelH / sideFrame.height) * 0.91 : 1;
+    const sideScaleX = sideFrame ? (sideGapWidth / sideFrame.width) * 0.85 : 1;
+    const leftBorder = this.add.image(listLeft - 28, 90 + panelH,
+      "geodeApiSheet_uhd", "mods-list-side-gd.png")
+      .setScrollFactor(0).setDepth(203).setOrigin(0, 1).setScale(sideScaleX, sideScaleY);
+    objects.push(leftBorder);
+    const rightBorder = this.add.image(listLeft + panelW + 28, 90 + panelH,
+      "geodeApiSheet_uhd", "mods-list-side-gd.png")
+      .setScrollFactor(0).setDepth(203).setOrigin(1, 1).setFlipX(true).setScale(sideScaleX, sideScaleY);
+    objects.push(rightBorder);
+    // mods-list-top-gd.png has a hard, white-outlined cutoff along its bottom edge (not
+    // meant to blend into an arbitrary width), so scale it uniformly (preserving its
+    // aspect ratio) instead of stretching it flush across the panel -- sized so its width
+    // spans the side borders' outer edges and its bottom sits level with their top, so the
+    // corner pieces meet up instead of leaving a gap or overlapping oddly.
+    const topFrame = this.textures.getFrame("geodeApiSheet_uhd", "mods-list-top-gd.png");
+    const topOuterWidth = panelW + 56;
+    const topScale = topFrame ? (topOuterWidth / topFrame.width) * 1.075 : 1;
+    const topBorder = this.add.image(panelCX, 90 + panelH * 0.1 + 3,
+      "geodeApiSheet_uhd", "mods-list-top-gd.png")
+      .setScrollFactor(0).setDepth(203).setOrigin(0.5, 1).setScale(topScale);
+    objects.push(topBorder);
+
+    const insideFillLeft = panelCX - (panelW - 100) / 2 - 28;
+    const insideFillWidth = (panelW - 225) * 1.06;
+    const insideFillBottom = topBorder.y + panelH / 12 + 10;
+    const insideFillHeight = (panelH / 12) * 1.15;
+    const insideFillBack = this.add.graphics().setScrollFactor(0).setDepth(201.5);
+    insideFillBack.fillStyle(0x723F1F, 1);
+    const insideFillBackTop = insideFillBottom - insideFillHeight - 8;
+    const insideFillBackHeight = insideFillHeight * 1.36;
+    insideFillBack.fillRect(listLeft, insideFillBackTop,
+      panelW, insideFillBackHeight);
+    objects.push(insideFillBack);
+
+    const insideFill = this.add.graphics().setScrollFactor(0).setDepth(202);
+    insideFill.fillStyle(0x000000, 0x5A / 255);
+    insideFill.fillRoundedRect(insideFillLeft, insideFillBottom - insideFillHeight,
+      insideFillWidth, insideFillHeight, 6);
+    objects.push(insideFill);
+
+    const insideFillLabel = this.add.bitmapText(insideFillLeft + 14, insideFillBottom - insideFillHeight / 2,
+      "bigFont", "Search Mods", 24)
+      .setScrollFactor(0).setDepth(202.5).setOrigin(0, 0.5).setTint(0x969696);
+    objects.push(insideFillLabel);
+
+    const insideFillBtn = this.add.image(insideFillLeft + insideFillWidth + 38,
+      insideFillBottom - insideFillHeight / 2, "GJ_button01_uhd")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.24).setInteractive();
+    objects.push(insideFillBtn);
+
+    const insideFillBtnIcon = this.add.image(insideFillBtn.x, insideFillBtn.y,
+      "GJ_GameSheet03", "GJ_sortIcon_001.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.46);
+    objects.push(insideFillBtnIcon);
+
+    this._makeCompositeBouncyButton(insideFillBtn, [insideFillBtn, insideFillBtnIcon], 0.24, () => {},
+      () => this._menuActive && !!this._geodeLoaderMenu);
+
+    const filterBtn = this.add.image(insideFillBtn.x + 45, insideFillBtn.y, "GJ_button01_uhd")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.24).setInteractive();
+    objects.push(filterBtn);
+
+    const filterBtnIcon = this.add.image(filterBtn.x, filterBtn.y,
+      "GJ_GameSheet03", "GJ_filterIcon_001.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.46);
+    objects.push(filterBtnIcon);
+
+    this._makeCompositeBouncyButton(filterBtn, [filterBtn, filterBtnIcon], 0.24, () => {},
+      () => this._menuActive && !!this._geodeLoaderMenu);
+
+    const deleteBtn = this.add.image(filterBtn.x + 45, filterBtn.y, "GJ_button01_uhd")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.24).setInteractive().setAlpha(90 / 255);
+    objects.push(deleteBtn);
+
+    const deleteBtnIcon = this.add.image(deleteBtn.x, deleteBtn.y,
+      "GJ_GameSheet03", "GJ_deleteIcon_001.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.5).setAlpha(90 / 255);
+    objects.push(deleteBtnIcon);
+
+    this._makeCompositeBouncyButton(deleteBtn, [deleteBtn, deleteBtnIcon], 0.24, () => {},
+      () => this._menuActive && !!this._geodeLoaderMenu);
+
+    const tabScale = 0.45;
+    const tabActive = this.add.image(listLeft + 76.5, topBorder.y - 44.5,
+      "geodeTabActivated")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5, 0.5).setScale(tabScale).setInteractive();
+    objects.push(tabActive);
+
+    const tabInactive = this.add.image(tabActive.x + tabActive.displayWidth - 34, tabActive.y,
+      "geodeTabDeactivated")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5, 0.5).setScale(tabScale).setInteractive();
+    objects.push(tabInactive);
+
+    const tabInactive2 = this.add.image(tabInactive.x + tabActive.displayWidth - 34, tabActive.y,
+      "geodeTabDeactivated")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5, 0.5).setScale(tabScale).setInteractive();
+    objects.push(tabInactive2);
+
+    const tabInactive3 = this.add.image(tabInactive2.x + tabActive.displayWidth - 34, tabActive.y,
+      "geodeTabDeactivated")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5, 0.5).setScale(tabScale).setInteractive();
+    objects.push(tabInactive3);
+
+    const downloadIconScale = 0.165;
+    const activeContent = this.add.container(tabActive.x, tabActive.y).setScrollFactor(0).setDepth(205);
+    const downloadIcon = this.add.image(-tabActive.displayWidth / 2 + 36.5, 0.5,
+      "geodeApiSheet_uhd", "download.png")
+      .setOrigin(0, 0.5).setScale(downloadIconScale);
+    const installedLabel = this.add.bitmapText(15, 1, "bigFont", "Installed", 19.5)
+      .setOrigin(0.5, 0.5);
+    activeContent.add([downloadIcon, installedLabel]);
+    objects.push(activeContent);
+
+    const inactiveContent = this.add.container(tabInactive.x, tabInactive.y).setScrollFactor(0).setDepth(205);
+    const featuredIcon = this.add.image(-tabInactive.displayWidth / 2 + 34.5, 0.5,
+      "GJ_GameSheet03", "GJ_starsIcon_001.png")
+      .setOrigin(0, 0.5).setScale(0.65);
+    const featuredLabel = this.add.bitmapText(14, 1, "bigFont", "Featured", 20)
+      .setOrigin(0.5, 0.5);
+    inactiveContent.add([featuredIcon, featuredLabel]);
+    objects.push(inactiveContent);
+
+    const downloadTabContent = this.add.container(tabInactive2.x, tabInactive2.y).setScrollFactor(0).setDepth(205);
+    const globeIcon = this.add.image(-tabInactive2.displayWidth / 2 + 34, 0.5,
+      "geodeApiSheet_uhd", "globe.png")
+      .setOrigin(0, 0.5).setScale(0.175);
+    const downloadTabLabel = this.add.bitmapText(14, 1, "bigFont", "Download", 19.25)
+      .setOrigin(0.5, 0.5);
+    downloadTabContent.add([globeIcon, downloadTabLabel]);
+    objects.push(downloadTabContent);
+
+    const recentTabContent = this.add.container(tabInactive3.x, tabInactive3.y).setScrollFactor(0).setDepth(205);
+    const recentIcon = this.add.image(-tabInactive3.displayWidth / 2 + 34, 0.5,
+      "GJ_GameSheet03", "GJ_timeIcon_001.png")
+      .setOrigin(0, 0.5).setScale(0.682);
+    const recentTabLabel = this.add.bitmapText(13.75, 1.25, "bigFont", "Recent", 25.25)
+      .setOrigin(0.5, 0.5);
+    recentTabContent.add([recentIcon, recentTabLabel]);
+    objects.push(recentTabContent);
+
+    const installedTabButton = this.add.image(tabActive.x - tabActive.displayWidth / 2 - 19.5, tabActive.y + 175,
+      "GJ_button01_uhd")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.26).setInteractive();
+    objects.push(installedTabButton);
+
+    const gridViewIcon = this.add.image(installedTabButton.x, installedTabButton.y,
+      "geodeApiSheet_uhd", "grid-view.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.3);
+    objects.push(gridViewIcon);
+
+    const extendedTabButton = this.add.image(installedTabButton.x, installedTabButton.y - 44,
+      "GJ_button01_uhd")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.26).setInteractive();
+    objects.push(extendedTabButton);
+
+    const extendedIcon = this.add.image(extendedTabButton.x, extendedTabButton.y,
+      "GJ_GameSheet03", "GJ_extendedIcon_001.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.57);
+    objects.push(extendedIcon);
+
+    const smallModeTabButton = this.add.image(extendedTabButton.x, extendedTabButton.y - 44,
+      "GJ_button02_uhd")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.26).setInteractive();
+    objects.push(smallModeTabButton);
+
+    const smallModeIcon = this.add.image(smallModeTabButton.x, smallModeTabButton.y,
+      "GJ_GameSheet03", "GJ_smallModeIcon_001.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.57);
+    objects.push(smallModeIcon);
+
+    const modeButtons = [installedTabButton, extendedTabButton, smallModeTabButton];
+    const modeButtonIcon = new Map([
+      [installedTabButton, gridViewIcon],
+      [extendedTabButton, extendedIcon],
+      [smallModeTabButton, smallModeIcon]
+    ]);
+    let activeModeButton = smallModeTabButton;
+    const selectModeButton = (btn) => {
+      if (btn === activeModeButton) return;
+      activeModeButton.setTexture("GJ_button01_uhd");
+      btn.setTexture("GJ_button02_uhd");
+      activeModeButton = btn;
+    };
+    for (const btn of modeButtons) {
+      const icon = modeButtonIcon.get(btn);
+      this._makeCompositeBouncyButton(btn, [btn, icon], 0.26, () => selectModeButton(btn),
+        () => this._menuActive && !!this._geodeLoaderMenu && btn !== activeModeButton);
+    }
+
+    const tabs = [tabActive, tabInactive, tabInactive2, tabInactive3];
+    const tabContent = new Map([[tabActive, activeContent], [tabInactive, inactiveContent], [tabInactive2, downloadTabContent], [tabInactive3, recentTabContent]]);
+    let activeTab = tabActive;
+    const installedTabObjects = [];
+    const selectTab = (tab) => {
+      if (tab === activeTab) return;
+      activeTab.setTexture("geodeTabDeactivated");
+      tab.setTexture("geodeTabActivated");
+      activeTab = tab;
+      for (const o of installedTabObjects) o.setVisible(activeTab === tabActive);
+    };
+    for (const tab of tabs) {
+      const content = tabContent.get(tab);
+      const visualTargets = content ? [tab, content] : [tab];
+      this._makeCompositeBouncyButton(tab, visualTargets, tabScale, () => selectTab(tab), () => this._menuActive && !!this._geodeLoaderMenu && tab !== activeTab);
+    }
+    const modsListFillLeft   = insideFillLeft - 9.5;
+    const modsListFillWidth  = insideFillWidth + 162 + 9.5;
+    const modsListFillHeight = insideFillHeight + 15.5;
+    const modsListFillTop    = insideFillBottom + 13;
+    const modsListFill = this.add.graphics().setScrollFactor(0).setDepth(202);
+    modsListFill.fillStyle(0x000000, 0x5A / 255);
+    modsListFill.fillRoundedRect(modsListFillLeft, modsListFillTop,
+      modsListFillWidth, modsListFillHeight, 6);
+    objects.push(modsListFill);
+    installedTabObjects.push(modsListFill);
+
+    const modsListFillIcon = this.add.image(modsListFillLeft + 13.5, modsListFillTop + modsListFillHeight / 2 - 0.5,
+      "geodeLogoSheet_uhd", "geode-logo.png")
+      .setScrollFactor(0).setDepth(202.5).setOrigin(0, 0.5).setScale(40 / 336);
+    objects.push(modsListFillIcon);
+    installedTabObjects.push(modsListFillIcon);
+
+    const modsListFillTextX = modsListFillIcon.x + modsListFillIcon.displayWidth + 24;
+    const modsListFillNameLabel = this.add.bitmapText(modsListFillTextX - 4, modsListFillTop + modsListFillHeight / 2 - 14.5,
+      "bigFont", "Geode", 24)
+      .setScrollFactor(0).setDepth(202.5).setOrigin(0, 0.5).setLetterSpacing(-1.5);
+    objects.push(modsListFillNameLabel);
+    installedTabObjects.push(modsListFillNameLabel);
+
+    const modsListFillDevLabel = this.add.bitmapText(modsListFillTextX - 4, modsListFillTop + modsListFillHeight / 2 + 10,
+      "goldFont", "Geode Team", 19)
+      .setScrollFactor(0).setDepth(202.5).setOrigin(0, 0.5);
+    objects.push(modsListFillDevLabel);
+    installedTabObjects.push(modsListFillDevLabel);
+
+    const modsListFillVersionLabel = this.add.bitmapText(
+      modsListFillNameLabel.x + modsListFillNameLabel.width + 7.5,
+      modsListFillTop + modsListFillHeight / 2 - 14.5,
+      "bigFont", "vWEB", 18)
+      .setScrollFactor(0).setDepth(202.5).setOrigin(0, 0.5).setTint(0x70EB29);
+    objects.push(modsListFillVersionLabel);
+    installedTabObjects.push(modsListFillVersionLabel);
+
+    const bottomBorder = this.add.image(panelCX, 574,
+      "geodeApiSheet_uhd", "mods-list-bottom-gd.png")
+      .setScrollFactor(0).setDepth(203).setOrigin(0.5).setScale(0.5);
+    objects.push(bottomBorder);
+
+    const greenCircle = this.add.image(panelCX + panelW / 2 + 143, panelCY + 10 + panelH / 2 + 17,
+      "geodeBlankSheet_uhd", "baseCircle_Medium_Green.png")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.4).setInteractive();
+    objects.push(greenCircle);
+
+    const reloadIcon = this.add.image(greenCircle.x + 1.5, greenCircle.y,
+      "geodeApiSheet_uhd", "reload.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.3775);
+    objects.push(reloadIcon);
+
+    this._makeCompositeBouncyButton(greenCircle, [greenCircle, reloadIcon], 0.4, () => {},
+      () => this._menuActive && !!this._geodeLoaderMenu);
+
+    const greenCircleLeft = this.add.image(panelCX - panelW / 2 - 143, greenCircle.y,
+      "geodeBlankSheet_uhd", "baseCircle_Medium_Green.png")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.4).setInteractive();
+    objects.push(greenCircleLeft);
+
+    const reloadIconLeft = this.add.image(greenCircleLeft.x, greenCircleLeft.y,
+      "geodeApiSheet_uhd", "settings.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.3575);
+    objects.push(reloadIconLeft);
+
+    this._makeCompositeBouncyButton(greenCircleLeft, [greenCircleLeft, reloadIconLeft], 0.4, () => {},
+      () => this._menuActive && !!this._geodeLoaderMenu);
+
+    const greenCircleLeftTop = this.add.image(greenCircleLeft.x, greenCircleLeft.y - 82,
+      "geodeBlankSheet_uhd", "baseCircle_Medium_Green.png")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.4).setInteractive();
+    objects.push(greenCircleLeftTop);
+
+    const keybindsIcon = this.add.image(greenCircleLeftTop.x + 0.5, greenCircleLeftTop.y - 2,
+      "geodeApiSheet_uhd", "keybinds.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.38);
+    objects.push(keybindsIcon);
+
+    this._makeCompositeBouncyButton(greenCircleLeftTop, [greenCircleLeftTop, keybindsIcon], 0.4, () => {},
+      () => this._menuActive && !!this._geodeLoaderMenu);
+
+    const backBtn = this.add.image(48.5, 46.5, "GJ_GameSheet03", "GJ_arrow_03_001.png")
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setInteractive();
+    objects.push(backBtn);
+    const closeOverlay = () => {
+      const fadeOut = this.add.graphics().setScrollFactor(0).setDepth(400).setAlpha(0);
+      fadeOut.fillStyle(0x000000, 1);
+      fadeOut.fillRect(0, 0, sw, sh);
+      this.tweens.add({ targets: fadeOut, alpha: 1, duration: 160, ease: "Linear",
+        onComplete: () => {
+          for (const o of objects) if (o && o.destroy) o.destroy();
+          this._geodeLoaderMenu = null;
+          this.tweens.add({ targets: fadeOut, alpha: 0, duration: 160, ease: "Linear",
+            onComplete: () => fadeOut.destroy() });
+        }
+      });
+    };
+    this._closeGeodeLoaderMenu = closeOverlay;
+    this._makeBouncyButton(backBtn, 1, () => closeOverlay());
+  }
+
+
   _startGame() {
     if (!this._menuActive) {
       return;
@@ -1410,6 +1768,7 @@ class GameScene extends UIScene {
       this._menuGlitter.destroy();
       this._menuGlitter = null;
     }
+    if (this._geodeMenuButton) this._geodeMenuButton.setVisible(false);
     if (this._menuNewgroundsBtn) {
       this._menuNewgroundsBtn.setVisible(false);
     }
