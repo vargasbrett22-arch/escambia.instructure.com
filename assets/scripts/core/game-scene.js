@@ -731,8 +731,8 @@ class GameScene extends UIScene {
     const geodeButtonX = Math.min(screenWidth - 42, (this._menuNewgroundsBtn?.x || screenWidth - 150) + 88);
     const geodeButtonY = this._menuNewgroundsBtn?.y || screenHeight - 90;
     this._geodeMenuButton = this.add.image(geodeButtonX, geodeButtonY, "geodeLogoSheet_uhd", "geode-logo.png")
-      .setScrollFactor(0).setDepth(30).setScale(40 / 336).setInteractive();
-    this._makeBouncyButton(this._geodeMenuButton, 40 / 336, () => {
+      .setScrollFactor(0).setDepth(30).setDisplaySize(66, 66).setInteractive();
+    this._makeBouncyButton(this._geodeMenuButton, 66 / Math.max(this._geodeMenuButton.width, this._geodeMenuButton.height), () => {
       if (this._menuActive && !this._geodeLoaderMenu) this._openGeodeLoaderMenu();
     });
     this._spaceWasDown = false;
@@ -1705,35 +1705,19 @@ class GameScene extends UIScene {
 
     const physicsEnabled = () => !!window.WD_CREATOR_PHYSICS?.enabled;
     const physicsToggleX = modsListFillLeft + modsListFillWidth - 48;
-    const physicsToggle = this.add.graphics().setScrollFactor(0).setDepth(205);
+    const physicsToggle = this.add.image(physicsToggleX, physicsRowY,
+      "GJ_GameSheet03", physicsEnabled() ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setDisplaySize(76, 76);
     objects.push(physicsToggle);
     installedTabObjects.push(physicsToggle);
-    const physicsToggleHit = this.add.zone(physicsToggleX, physicsRowY, 62, 62)
+    const physicsToggleHit = this.add.zone(physicsToggleX, physicsRowY, 76, 76)
       .setScrollFactor(0).setDepth(206).setInteractive({ useHandCursor: true });
     objects.push(physicsToggleHit);
     installedTabObjects.push(physicsToggleHit);
     const drawPhysicsToggle = () => {
-      const enabled = physicsEnabled();
-      physicsToggle.clear();
-      // Gray rounded checkbox with the same bright green tick style as the reference.
-      physicsToggle.fillStyle(0x8E9295, 1);
-      physicsToggle.fillRoundedRect(physicsToggleX - 23, physicsRowY - 23, 46, 46, 7);
-      physicsToggle.lineStyle(3, 0x22252B, 1);
-      physicsToggle.strokeRoundedRect(physicsToggleX - 23, physicsRowY - 23, 46, 46, 7);
-      physicsToggle.lineStyle(8, 0x172016, 1);
-      if (enabled) {
-        physicsToggle.beginPath();
-        physicsToggle.moveTo(physicsToggleX - 17, physicsRowY + 1);
-        physicsToggle.lineTo(physicsToggleX - 5, physicsRowY + 14);
-        physicsToggle.lineTo(physicsToggleX + 21, physicsRowY - 18);
-        physicsToggle.strokePath();
-        physicsToggle.lineStyle(5, 0x72E52C, 1);
-        physicsToggle.beginPath();
-        physicsToggle.moveTo(physicsToggleX - 17, physicsRowY - 1);
-        physicsToggle.lineTo(physicsToggleX - 5, physicsRowY + 11);
-        physicsToggle.lineTo(physicsToggleX + 21, physicsRowY - 21);
-        physicsToggle.strokePath();
-      }
+      physicsToggle.setTexture("GJ_GameSheet03",
+        physicsEnabled() ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png");
+      physicsToggle.setDisplaySize(76, 76);
     };
     drawPhysicsToggle();
     this._makeBouncyButton(physicsToggleHit, 1, () => {
