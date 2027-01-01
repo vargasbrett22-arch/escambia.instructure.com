@@ -729,16 +729,13 @@ class GameScene extends UIScene {
     this._createMenuUI();
     const geodeButtonX = Math.min(screenWidth - 42, (this._menuNewgroundsBtn?.x || screenWidth - 150) + 88);
     const geodeButtonY = this._menuNewgroundsBtn?.y || screenHeight - 90;
-    const geodeSource = this.textures.get("geodeLoaderButton").getSourceImage();
-    const geodeBaseScale = 66 / Math.max(geodeSource.width, geodeSource.height);
-    const geodeWidth = geodeSource.width * geodeBaseScale + 212;
-    const geodeHeight = Math.max(1, geodeSource.height * geodeBaseScale - 106);
     this._geodeMenuButton = this.add.image(geodeButtonX, geodeButtonY, "geodeLoaderButton")
       .setScrollFactor(0).setDepth(30)
-      .setDisplaySize(geodeWidth, geodeHeight)
+      .setScale(66 / Math.max(this.textures.get("geodeLoaderButton").getSourceImage().width,
+        this.textures.get("geodeLoaderButton").getSourceImage().height))
       .setInteractive();
     this._makeBouncyButton(this._geodeMenuButton,
-      Math.max(geodeWidth / geodeSource.width, geodeHeight / geodeSource.height), () => {
+      66 / Math.max(this._geodeMenuButton.width, this._geodeMenuButton.height), () => {
       if (this._menuActive && !this._geodeLoaderMenu) this._openGeodeLoaderMenu();
     });
     this._spaceWasDown = false;
