@@ -727,7 +727,7 @@ class GameScene extends UIScene {
     this._player.setShipVisible(false);
     this._player.setBallVisible(false);
     this._createMenuUI();
-    const geodeButtonX = Math.min(screenWidth - 42, (this._menuNewgroundsBtn?.x || screenWidth - 150) + 88);
+    const geodeButtonX = Math.min(screenWidth - 42, (this._menuNewgroundsBtn?.x || screenWidth - 150) + 188);
     const geodeButtonY = this._menuNewgroundsBtn?.y || screenHeight - 90;
     this._geodeMenuButton = this.add.image(geodeButtonX, geodeButtonY, "GJ_GameSheet03", "GJ_everyplayBtn_001.png")
       .setScrollFactor(0).setDepth(30)
