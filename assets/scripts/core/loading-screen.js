@@ -282,7 +282,7 @@ class BootScene extends Phaser.Scene {
       this.load.atlas("GJ_GameSheet02", "assets/ui-graphics/sheets/GJ_GameSheet02.png", "assets/ui-graphics/sheets/GJ_GameSheet02.json");
       this.load.atlas("SecretSheet", "assets/ui-graphics/sheets/SecretSheet.png", "assets/ui-graphics/sheets/SecretSheet.json");
       this.load.atlas("GJ_GameSheet03", "assets/ui-graphics/sheets/GJ_GameSheet03.png", "assets/ui-graphics/sheets/GJ_GameSheet03.json");
-      this.load.image("geodeLoaderButton", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode-loader-button.png");
+      this.load.image("GJ_everyplayBtn_001", "https://raw.githubusercontent.com/vargasbrett22-arch/escambia.instructure.com/refs/heads/main/assets/GJ_everyplayBtn_001.png");
       this.load.image("rcg21DevLogo", "https://raw.githubusercontent.com/rhncg/menu-physics/refs/heads/master/logo.png");
       this.load.image("friendsModLogo", "https://raw.githubusercontent.com/NicknameGG/friends-/refs/heads/main/logo.png");
       for (let buttonIndex = 1; buttonIndex <= 6; buttonIndex++) {
