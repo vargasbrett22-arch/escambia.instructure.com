@@ -1641,26 +1641,8 @@ class GameScene extends UIScene {
     const modsListFillWidth  = insideFillWidth + 162 + 9.5;
     const modsListFillHeight = insideFillHeight + 15.5;
     const modsListFillTop    = insideFillBottom + 13;
-    const modsListFill = this.add.graphics().setScrollFactor(0).setDepth(202);
-    modsListFill.fillStyle(0x000000, 0x5A / 255);
-    modsListFill.fillRoundedRect(modsListFillLeft, modsListFillTop,
-      modsListFillWidth, modsListFillHeight, 6);
-    objects.push(modsListFill);
-    installedTabObjects.push(modsListFill);
-
-    const modRowHeight = 78;
     const geodeRowY = modsListFillTop + 43;
     const physicsRowY = geodeRowY + 91;
-    const drawModRow = (centerY) => {
-      const row = this.add.graphics().setScrollFactor(0).setDepth(202.2);
-      row.fillStyle(0x9A4B25, 1);
-      row.fillRoundedRect(modsListFillLeft + 7, centerY - modRowHeight / 2,
-        modsListFillWidth - 14, modRowHeight, 7);
-      objects.push(row);
-      installedTabObjects.push(row);
-    };
-    drawModRow(geodeRowY);
-    drawModRow(physicsRowY);
 
     // Geode is a separate installed mod and does not use the physics toggle.
     const geodeIcon = this.add.image(modsListFillLeft + 20, geodeRowY,
@@ -1723,6 +1705,39 @@ class GameScene extends UIScene {
     this._makeBouncyButton(physicsToggleHit, 1, () => {
       window.WD_CREATOR_PHYSICS?.setEnabled(!physicsEnabled());
       drawPhysicsToggle();
+    }, () => this._menuActive && !!this._geodeLoaderMenu && activeTab === tabActive);
+    const friendsRowY = physicsRowY + 91;
+    const friendsIcon = this.add.image(modsListFillLeft + 20, friendsRowY, "friendsModLogo")
+      .setScrollFactor(0).setDepth(203).setOrigin(0.5).setDisplaySize(52, 52);
+    objects.push(friendsIcon);
+    installedTabObjects.push(friendsIcon);
+    const friendsTextX = modsListFillLeft + 96;
+    const friendsName = this.add.bitmapText(friendsTextX, friendsRowY - 13,
+      "bigFont", "Friends", 24)
+      .setScrollFactor(0).setDepth(203).setOrigin(0, 0.5).setLetterSpacing(-1.5);
+    objects.push(friendsName);
+    installedTabObjects.push(friendsName);
+    const friendsDev = this.add.bitmapText(friendsTextX, friendsRowY + 13,
+      "goldFont", "NicknameGG", 19)
+      .setScrollFactor(0).setDepth(203).setOrigin(0, 0.5);
+    objects.push(friendsDev);
+    installedTabObjects.push(friendsDev);
+    const friendsEnabled = () => !!window.WD_FRIENDS?.enabled;
+    const friendsToggleX = modsListFillLeft + modsListFillWidth - 48;
+    const friendsToggle = this.add.image(friendsToggleX, friendsRowY, "GJ_GameSheet03",
+      friendsEnabled() ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setDisplaySize(76, 76);
+    objects.push(friendsToggle);
+    installedTabObjects.push(friendsToggle);
+    const friendsToggleHit = this.add.zone(friendsToggleX, friendsRowY, 76, 76)
+      .setScrollFactor(0).setDepth(206).setInteractive({ useHandCursor: true });
+    objects.push(friendsToggleHit);
+    installedTabObjects.push(friendsToggleHit);
+    const drawFriendsToggle = () => friendsToggle.setTexture("GJ_GameSheet03",
+      friendsEnabled() ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png");
+    this._makeBouncyButton(friendsToggleHit, 1, () => {
+      window.WD_FRIENDS?.setEnabled(!friendsEnabled());
+      drawFriendsToggle();
     }, () => this._menuActive && !!this._geodeLoaderMenu && activeTab === tabActive);
     const bottomBorder = this.add.image(panelCX, 574,
       "geodeApiSheet_uhd", "mods-list-bottom-gd.png")
