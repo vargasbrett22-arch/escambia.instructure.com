@@ -282,6 +282,13 @@ class BootScene extends Phaser.Scene {
       this.load.atlas("GJ_GameSheet02", "assets/ui-graphics/sheets/GJ_GameSheet02.png", "assets/ui-graphics/sheets/GJ_GameSheet02.json");
       this.load.atlas("SecretSheet", "assets/ui-graphics/sheets/SecretSheet.png", "assets/ui-graphics/sheets/SecretSheet.json");
       this.load.atlas("GJ_GameSheet03", "assets/ui-graphics/sheets/GJ_GameSheet03.png", "assets/ui-graphics/sheets/GJ_GameSheet03.json");
+      this.load.image("geodeLoaderButton", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode-loader-button.png");
+      this.load.atlas("geodeApiSheet_uhd", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/APISheet-uhd-packed.png", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/APISheet-uhd-converted.json");
+      this.load.atlas("geodeBlankSheet_uhd", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/BlankSheet-uhd-packed.png", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/BlankSheet-uhd-converted.json");
+      this.load.atlas("geodeLogoSheet_uhd", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/LogoSheet-uhd-packed.png", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/LogoSheet-uhd-converted.json");
+      this.load.image("geodeTabActivated", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/tab-activated.png");
+      this.load.image("geodeTabDeactivated", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/tab-deactivated.png");
+
       this.load.atlas("GJ_GameSheet04", "assets/ui-graphics/sheets/GJ_GameSheet04.png", "assets/ui-graphics/sheets/GJ_GameSheet04.json");
       this.load.atlas("GJ_EditorSheet01", "assets/ui-graphics/sheets/GJ_EditorSheet01.png", "assets/ui-graphics/sheets/GJ_EditorSheet01.json");
       this.load.atlas("GJ_GameSheetEditor", "assets/ui-graphics/sheets/GJ_GameSheetEditor.png", "assets/ui-graphics/sheets/GJ_GameSheetEditor.json");
