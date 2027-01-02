@@ -1402,7 +1402,7 @@ class GameScene extends UIScene {
     const robtop = this.add.image(cx, cy - 120, "GJ_LaunchSheet", "RobTopLogoBig_001.png").setOrigin(0.5).setScale(0.8);
     const logo = this.add.image(cx, cy, "GJ_WebSheet", "GJ_logo_001.png").setOrigin(0.5).setScale(1.1);
     const fill = this.add.tileSprite(cx - 205, cy + 110, 0, 14, "sliderBar").setOrigin(0, 0.5);
-    const groove = this.add.image(cx + 105, cy + 110, "GJ_WebSheet", "slidergroove.png").setOrigin(0.5);
+    const groove = this.add.image(cx, cy + 110, "GJ_WebSheet", "slidergroove.png").setOrigin(0.5);
     const message = this.add.bitmapText(cx, cy + 187, "goldFont", "Loading menu theme...", 30).setOrigin(0.5);
     layer.add([bg, robtop, logo, fill, groove, message]);
     layer.setAlpha(0);
@@ -1683,7 +1683,7 @@ class GameScene extends UIScene {
     // Subtle rounded shading behind each installed mod entry.
     const modRowShade = this.add.graphics().setScrollFactor(0).setDepth(202);
     modRowShade.fillStyle(0x3A302B, 0.42);
-    [geodeRowY, physicsRowY, physicsRowY + 91].forEach((rowY) => {
+    [geodeRowY, physicsRowY, physicsRowY + 91, physicsRowY + 182].forEach((rowY) => {
       modRowShade.fillRoundedRect(
         modsListFillLeft + 7,
         rowY - 40,
