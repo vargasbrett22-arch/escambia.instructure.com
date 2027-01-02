@@ -1393,27 +1393,28 @@ class GameScene extends UIScene {
     this._verityMusicTransition = true;
     localStorage.setItem("verityMenuThemeEnabled", String(!!nextEnabled));
 
-    const W = this.cameras.main.width;
-    const H = this.cameras.main.height;
+    const W = this.scale.width || this.cameras.main.width;
+    const H = this.scale.height || this.cameras.main.height;
     const cx = W / 2;
     const cy = H / 2;
     const layer = this.add.container(0, 0).setScrollFactor(0).setDepth(10000);
-    const bg = this.add.image(cx, cy, "game_bg_01").setTint(0x0066ff);
+    const cover = this.add.rectangle(cx, cy, W, H, 0x06152d).setOrigin(0.5);
+    const bg = this.add.image(cx, cy, "game_bg_01").setTint(0x0066ff).setDisplaySize(W, H);
     const robtop = this.add.image(cx, cy - 120, "GJ_LaunchSheet", "RobTopLogoBig_001.png").setOrigin(0.5).setScale(0.8);
     const logo = this.add.image(cx, cy, "GJ_WebSheet", "GJ_logo_001.png").setOrigin(0.5).setScale(1.1);
     const fill = this.add.tileSprite(cx - 205, cy + 110, 0, 14, "sliderBar").setOrigin(0, 0.5);
     const groove = this.add.image(cx, cy + 110, "GJ_WebSheet", "slidergroove.png").setOrigin(0.5);
     const message = this.add.bitmapText(cx, cy + 187, "goldFont", "Loading menu theme...", 30).setOrigin(0.5);
-    layer.add([bg, robtop, logo, fill, groove, message]);
+    layer.add([cover, bg, robtop, logo, fill, groove, message]);
     layer.setAlpha(0);
 
-    this.tweens.add({ targets: layer, alpha: 1, duration: 120, ease: "Linear" });
+    this.tweens.add({ targets: layer, alpha: 1, duration: 25, ease: "Linear" });
     this.tweens.add({
-      targets: fill, width: 380, duration: 1000, ease: "Linear",
+      targets: fill, width: 380, duration: 200, ease: "Linear",
       onComplete: () => {
         if (this._audio && this._menuActive) this._audio.startMenuMusic();
         this.tweens.add({
-          targets: layer, alpha: 0, duration: 180, ease: "Linear",
+          targets: layer, alpha: 0, duration: 35, ease: "Linear",
           onComplete: () => {
             layer.destroy(true);
             this._verityMusicTransition = false;
@@ -1816,6 +1817,37 @@ class GameScene extends UIScene {
       .setScrollFactor(0).setDepth(206).setInteractive({ useHandCursor: true });
     objects.push(verityToggleHit);
     installedTabObjects.push(verityToggleHit);
+    // Clip and scroll the installed-mod entries inside the Geode list.
+    const installedViewportTop = geodeRowY - 42;
+    const installedViewportBottom = 574 - 24;
+    const installedViewport = this.add.graphics().setScrollFactor(0).setDepth(206);
+    installedViewport.fillStyle(0xffffff, 1);
+    installedViewport.fillRect(modsListFillLeft, installedViewportTop,
+      modsListFillWidth, installedViewportBottom - installedViewportTop);
+    const installedMask = installedViewport.createGeometryMask();
+    for (const item of installedTabObjects) item.setMask(installedMask);
+    modRowShade.setMask(installedMask);
+    installedTabObjects.push(modRowShade);
+    const installedBaseY = new Map(installedTabObjects.map(item => [item, item.y]));
+    let installedScroll = 0;
+    const installedMaxScroll = Math.max(0, verityRowY + 42 - installedViewportBottom);
+    const setInstalledScroll = (value) => {
+      installedScroll = Phaser.Math.Clamp(value, 0, installedMaxScroll);
+      for (const item of installedTabObjects) {
+        const baseY = installedBaseY.get(item);
+        if (Number.isFinite(baseY)) item.y = baseY - installedScroll;
+      }
+    };
+    const installedWheelHandler = (pointer, _objects, _dx, dy) => {
+      if (!this._geodeLoaderMenu || activeTab !== tabActive) return;
+      if (pointer.x < modsListFillLeft || pointer.x > modsListFillLeft + modsListFillWidth ||
+          pointer.y < installedViewportTop || pointer.y > installedViewportBottom) return;
+      setInstalledScroll(installedScroll + dy * 0.65);
+    };
+    this.input.on("wheel", installedWheelHandler);
+    this.events.once("shutdown", () => this.input.off("wheel", installedWheelHandler));
+    objects.push(installedViewport);
+
     const drawVerityToggle = () => verityToggle.setTexture("GJ_GameSheet03",
       verityEnabled() ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png");
     this._makeBouncyButton(verityToggleHit, 1, () => {
