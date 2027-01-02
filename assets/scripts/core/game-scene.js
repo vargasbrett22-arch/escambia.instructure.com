@@ -1756,6 +1756,30 @@ class GameScene extends UIScene {
       window.WD_CREATOR_PHYSICS?.setEnabled(!physicsEnabled());
       drawPhysicsToggle();
     }, () => this._menuActive && !!this._geodeLoaderMenu && activeTab === tabActive);
+
+    // Separate Drag checkbox, matching the Creator Physics mod's drag option.
+    const dragEnabled = () => window.WD_CREATOR_PHYSICS?.dragEnabled !== false;
+    const dragLabel = this.add.bitmapText(physicsToggleX - 137, physicsRowY + 28,
+      "goldFont", "Drag", 17)
+      .setScrollFactor(0).setDepth(205).setOrigin(1, 0.5);
+    objects.push(dragLabel);
+    installedTabObjects.push(dragLabel);
+    const dragToggleX = physicsToggleX - 105;
+    const dragToggle = this.add.image(dragToggleX, physicsRowY + 28,
+      "GJ_GameSheet03", dragEnabled() ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.72);
+    objects.push(dragToggle);
+    installedTabObjects.push(dragToggle);
+    const dragToggleHit = this.add.zone(dragToggleX, physicsRowY + 28, 48, 48)
+      .setScrollFactor(0).setDepth(206).setInteractive({ useHandCursor: true });
+    objects.push(dragToggleHit);
+    installedTabObjects.push(dragToggleHit);
+    const drawDragToggle = () => dragToggle.setTexture("GJ_GameSheet03",
+      dragEnabled() ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png");
+    this._makeBouncyButton(dragToggleHit, 1, () => {
+      window.WD_CREATOR_PHYSICS?.setDragEnabled(!dragEnabled());
+      drawDragToggle();
+    }, () => this._menuActive && !!this._geodeLoaderMenu && activeTab === tabActive);
     const friendsRowY = physicsRowY + 91;
     const friendsIcon = this.add.image(modsListFillLeft + 46, friendsRowY, "friendsModLogo")
       .setScrollFactor(0).setDepth(203).setOrigin(0.5).setDisplaySize(52, 52);
