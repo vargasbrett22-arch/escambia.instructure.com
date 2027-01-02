@@ -93,7 +93,7 @@
     };
 
     const pointerDown = pointer => {
-      if (!scene._creatorMenuOpen || !state.active || !window.WD_CREATOR_PHYSICS?.dragEnabled) return;
+      if (!scene._creatorMenuOpen || !state.active) return;
       // Creator menu buttons are screen-space UI, so use screen coordinates.
       const px = pointer.x, py = pointer.y;
       const b = hitBody(px, py);
@@ -231,7 +231,7 @@
   }
 
   let enabled = localStorage.getItem("wd_creatorPhysicsEnabled") === "true";
-  let dragEnabled = localStorage.getItem("wd_creatorPhysicsDragEnabled") !== "false";
+  let dragEnabled = true;
   window.WD_CREATOR_PHYSICS = {
     get enabled() { return enabled; },
     get dragEnabled() { return dragEnabled; },
