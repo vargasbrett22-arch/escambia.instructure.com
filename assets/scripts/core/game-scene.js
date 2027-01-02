@@ -1488,7 +1488,16 @@ class GameScene extends UIScene {
       .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.46);
     objects.push(insideFillBtnIcon);
 
-    this._makeCompositeBouncyButton(insideFillBtn, [insideFillBtn, insideFillBtnIcon], 0.20, () => {},
+    const horizontalButtons = [insideFillBtn, filterBtn, deleteBtn];
+    let activeHorizontalButton = null;
+    const selectHorizontalButton = (btn) => {
+      if (activeHorizontalButton === btn) return;
+      if (activeHorizontalButton) activeHorizontalButton.setTexture("geodeGJButton01");
+      btn.setTexture("geodeGJButton02");
+      activeHorizontalButton = btn;
+    };
+
+    this._makeCompositeBouncyButton(insideFillBtn, [insideFillBtn, insideFillBtnIcon], 0.20, () => selectHorizontalButton(insideFillBtn),
       () => this._menuActive && !!this._geodeLoaderMenu);
 
     const filterBtn = this.add.image(insideFillBtn.x + 45, insideFillBtn.y, "geodeGJButton01")
@@ -1500,7 +1509,7 @@ class GameScene extends UIScene {
       .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.46);
     objects.push(filterBtnIcon);
 
-    this._makeCompositeBouncyButton(filterBtn, [filterBtn, filterBtnIcon], 0.20, () => {},
+    this._makeCompositeBouncyButton(filterBtn, [filterBtn, filterBtnIcon], 0.20, () => selectHorizontalButton(filterBtn),
       () => this._menuActive && !!this._geodeLoaderMenu);
 
     const deleteBtn = this.add.image(filterBtn.x + 45, filterBtn.y, "geodeGJButton01")
@@ -1512,7 +1521,7 @@ class GameScene extends UIScene {
       .setScrollFactor(0).setDepth(205).setOrigin(0.5).setScale(0.5).setAlpha(90 / 255);
     objects.push(deleteBtnIcon);
 
-    this._makeCompositeBouncyButton(deleteBtn, [deleteBtn, deleteBtnIcon], 0.20, () => {},
+    this._makeCompositeBouncyButton(deleteBtn, [deleteBtn, deleteBtnIcon], 0.20, () => selectHorizontalButton(deleteBtn),
       () => this._menuActive && !!this._geodeLoaderMenu);
 
     const tabScale = 0.45;
@@ -1575,7 +1584,7 @@ class GameScene extends UIScene {
 
     const installedTabButton = this.add.image(tabActive.x - tabActive.displayWidth / 2 - 19.5, tabActive.y + 175,
       "geodeGJButton01")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.20).setInteractive();
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.25).setInteractive();
     objects.push(installedTabButton);
 
     const gridViewIcon = this.add.image(installedTabButton.x, installedTabButton.y,
@@ -1585,7 +1594,7 @@ class GameScene extends UIScene {
 
     const extendedTabButton = this.add.image(installedTabButton.x, installedTabButton.y - 44,
       "geodeGJButton01")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.20).setInteractive();
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.25).setInteractive();
     objects.push(extendedTabButton);
 
     const extendedIcon = this.add.image(extendedTabButton.x, extendedTabButton.y,
@@ -1595,7 +1604,7 @@ class GameScene extends UIScene {
 
     const smallModeTabButton = this.add.image(extendedTabButton.x, extendedTabButton.y - 44,
       "geodeGJButton02")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.20).setInteractive();
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.25).setInteractive();
     objects.push(smallModeTabButton);
 
     const smallModeIcon = this.add.image(smallModeTabButton.x, smallModeTabButton.y,
@@ -1618,7 +1627,7 @@ class GameScene extends UIScene {
     };
     for (const btn of modeButtons) {
       const icon = modeButtonIcon.get(btn);
-      this._makeCompositeBouncyButton(btn, [btn, icon], 0.065, () => selectModeButton(btn),
+      this._makeCompositeBouncyButton(btn, [btn, icon], 0.25, () => selectModeButton(btn),
         () => this._menuActive && !!this._geodeLoaderMenu && btn !== activeModeButton);
     }
 
