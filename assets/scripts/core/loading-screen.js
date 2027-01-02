@@ -287,7 +287,7 @@ class BootScene extends Phaser.Scene {
       for (let buttonIndex = 1; buttonIndex <= 6; buttonIndex++) {
         const buttonNumber = String(buttonIndex).padStart(2, "0");
         this.load.image("geodeGJButton" + buttonNumber,
-          "https://raw.githubusercontent.com/TheBlehLollipop/Lollipop-Mod/main/assets/GJ_buttons/GJ_button_" + buttonNumber + "-uhd.png");
+          "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/GJ_buttons/GJ_button_" + buttonNumber + "-uhd.png");
       }
       this.load.atlas("geodeApiSheet_uhd", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/APISheet-uhd-packed.png", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/APISheet-uhd-converted.json");
       this.load.atlas("geodeBlankSheet_uhd", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/BlankSheet-uhd-packed.png", "https://cdn.jsdelivr.net/gh/TheBlehLollipop/Lollipop-Mod@main/assets/geode-resources/geode.loader/BlankSheet-uhd-converted.json");
