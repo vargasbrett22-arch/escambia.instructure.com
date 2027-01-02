@@ -1388,6 +1388,41 @@ class GameScene extends UIScene {
     return nextMode;
   }
 
+  _runVerityMusicTransition(nextEnabled) {
+    if (this._verityMusicTransition) return;
+    this._verityMusicTransition = true;
+    localStorage.setItem("verityMenuThemeEnabled", String(!!nextEnabled));
+
+    const W = this.cameras.main.width;
+    const H = this.cameras.main.height;
+    const cx = W / 2;
+    const cy = H / 2;
+    const layer = this.add.container(0, 0).setScrollFactor(0).setDepth(10000);
+    const bg = this.add.image(cx, cy, "game_bg_01").setTint(0x0066ff);
+    const robtop = this.add.image(cx, cy - 120, "GJ_LaunchSheet", "RobTopLogoBig_001.png").setOrigin(0.5).setScale(0.8);
+    const logo = this.add.image(cx, cy, "GJ_WebSheet", "GJ_logo_001.png").setOrigin(0.5).setScale(1.1);
+    const fill = this.add.tileSprite(cx - 205, cy + 110, 0, 14, "sliderBar").setOrigin(0, 0.5);
+    const groove = this.add.image(cx + 105, cy + 110, "GJ_WebSheet", "slidergroove.png").setOrigin(0.5);
+    const message = this.add.bitmapText(cx, cy + 187, "goldFont", "Loading menu theme...", 30).setOrigin(0.5);
+    layer.add([bg, robtop, logo, fill, groove, message]);
+    layer.setAlpha(0);
+
+    this.tweens.add({ targets: layer, alpha: 1, duration: 120, ease: "Linear" });
+    this.tweens.add({
+      targets: fill, width: 380, duration: 1000, ease: "Linear",
+      onComplete: () => {
+        if (this._audio && this._menuActive) this._audio.startMenuMusic();
+        this.tweens.add({
+          targets: layer, alpha: 0, duration: 180, ease: "Linear",
+          onComplete: () => {
+            layer.destroy(true);
+            this._verityMusicTransition = false;
+          }
+        });
+      }
+    });
+  }
+
   _openGeodeLoaderMenu() {
     if (this._geodeLoaderMenu) return;
     this._geodeLoaderMenu = true;
@@ -1753,6 +1788,41 @@ class GameScene extends UIScene {
     this._makeBouncyButton(friendsToggleHit, 1, () => {
       window.WD_FRIENDS?.setEnabled(!friendsEnabled());
       drawFriendsToggle();
+    }, () => this._menuActive && !!this._geodeLoaderMenu && activeTab === tabActive);
+    const verityRowY = friendsRowY + 91;
+    const verityIcon = this.add.image(modsListFillLeft + 46, verityRowY, "verityMenuThemeLogo")
+      .setScrollFactor(0).setDepth(203).setOrigin(0.5).setDisplaySize(52, 52);
+    objects.push(verityIcon);
+    installedTabObjects.push(verityIcon);
+    const verityTextX = modsListFillLeft + 96;
+    const verityName = this.add.bitmapText(verityTextX, verityRowY - 13,
+      "bigFont", "Verity Menu Theme", 24)
+      .setScrollFactor(0).setDepth(203).setOrigin(0, 0.5).setLetterSpacing(-1.5);
+    objects.push(verityName);
+    installedTabObjects.push(verityName);
+    const verityDev = this.add.bitmapText(verityTextX, verityRowY + 13,
+      "goldFont", "idk", 19)
+      .setScrollFactor(0).setDepth(203).setOrigin(0, 0.5);
+    objects.push(verityDev);
+    installedTabObjects.push(verityDev);
+    const verityEnabled = () => localStorage.getItem("verityMenuThemeEnabled") === "true";
+    const verityToggleX = modsListFillLeft + modsListFillWidth - 48;
+    const verityToggle = this.add.image(verityToggleX, verityRowY, "GJ_GameSheet03",
+      verityEnabled() ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png")
+      .setScrollFactor(0).setDepth(205).setOrigin(0.5);
+    objects.push(verityToggle);
+    installedTabObjects.push(verityToggle);
+    const verityToggleHit = this.add.zone(verityToggleX, verityRowY, 70, 70)
+      .setScrollFactor(0).setDepth(206).setInteractive({ useHandCursor: true });
+    objects.push(verityToggleHit);
+    installedTabObjects.push(verityToggleHit);
+    const drawVerityToggle = () => verityToggle.setTexture("GJ_GameSheet03",
+      verityEnabled() ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png");
+    this._makeBouncyButton(verityToggleHit, 1, () => {
+      if (this._verityMusicTransition) return;
+      const nextEnabled = !verityEnabled();
+      this._runVerityMusicTransition(nextEnabled);
+      drawVerityToggle();
     }, () => this._menuActive && !!this._geodeLoaderMenu && activeTab === tabActive);
     const bottomBorder = this.add.image(panelCX, 574,
       "geodeApiSheet_uhd", "mods-list-bottom-gd.png")
