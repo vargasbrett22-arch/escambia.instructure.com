@@ -1575,7 +1575,7 @@ class GameScene extends UIScene {
 
     const installedTabButton = this.add.image(tabActive.x - tabActive.displayWidth / 2 - 19.5, tabActive.y + 175,
       "geodeGJButton01")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.35).setInteractive();
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.30).setInteractive();
     objects.push(installedTabButton);
 
     const gridViewIcon = this.add.image(installedTabButton.x, installedTabButton.y,
@@ -1585,7 +1585,7 @@ class GameScene extends UIScene {
 
     const extendedTabButton = this.add.image(installedTabButton.x, installedTabButton.y - 44,
       "geodeGJButton01")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.35).setInteractive();
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.30).setInteractive();
     objects.push(extendedTabButton);
 
     const extendedIcon = this.add.image(extendedTabButton.x, extendedTabButton.y,
@@ -1595,7 +1595,7 @@ class GameScene extends UIScene {
 
     const smallModeTabButton = this.add.image(extendedTabButton.x, extendedTabButton.y - 44,
       "geodeGJButton02")
-      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.35).setInteractive();
+      .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.30).setInteractive();
     objects.push(smallModeTabButton);
 
     const smallModeIcon = this.add.image(smallModeTabButton.x, smallModeTabButton.y,
