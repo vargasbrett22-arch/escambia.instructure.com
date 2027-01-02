@@ -372,6 +372,8 @@ class BootScene extends Phaser.Scene {
       }
 
       this.load.audio("menu_music", "assets/sound/music/menuLoop.mp3");
+      this.load.audio("verity_menu_music", "https://raw.githubusercontent.com/vargasbrett22-arch/gy/refs/heads/main/verityloop.mp3");
+      this.load.image("verityMenuThemeLogo", "https://raw.githubusercontent.com/vargasbrett22-arch/gy/refs/heads/main/Verity.webp");
       this.load.audio("StayInsideMe", "assets/sound/music/StayInsideMe.mp3");
       this.load.audio("secretLoop", "assets/sound/music/secretLoop.mp3");
       this.load.audio("secretLoop2", "assets/sound/music/secretLoop02.mp3");
