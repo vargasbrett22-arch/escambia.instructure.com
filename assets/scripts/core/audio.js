@@ -400,7 +400,9 @@ class AudioManager {
       this._music.stop();
       this._music.destroy();
     }
-    this._music = this._scene.sound.add("menu_music", {
+    const useVerityTheme = localStorage.getItem("verityMenuThemeEnabled") === "true"
+      && this._scene.cache.audio.exists("verity_menu_music");
+    this._music = this._scene.sound.add(useVerityTheme ? "verity_menu_music" : "menu_music", {
       loop: true,
       volume: this._effectiveVolume()
     });
