@@ -1660,9 +1660,9 @@ class GameScene extends UIScene {
     objects.push(modRowShade);
 
     // Geode is a separate installed mod and does not use the physics toggle.
-    const geodeIcon = this.add.image(modsListFillLeft + 20, geodeRowY,
+    const geodeIcon = this.add.image(modsListFillLeft + 46, geodeRowY,
       "geodeLogoSheet_uhd", "geode-logo.png")
-      .setScrollFactor(0).setDepth(203).setOrigin(0, 0.5).setDisplaySize(52, 52);
+      .setScrollFactor(0).setDepth(203).setOrigin(0.5).setDisplaySize(52, 52);
     objects.push(geodeIcon);
     installedTabObjects.push(geodeIcon);
     const geodeTextX = geodeIcon.x + 76;
@@ -1683,7 +1683,7 @@ class GameScene extends UIScene {
     installedTabObjects.push(geodeDev);
 
     // Creator Physics is a second mod, credited to RCG21.
-    const physicsIcon = this.add.image(modsListFillLeft + 20, physicsRowY,
+    const physicsIcon = this.add.image(modsListFillLeft + 46, physicsRowY,
       "rcg21DevLogo")
       .setScrollFactor(0).setDepth(203).setOrigin(0.5).setDisplaySize(52, 52);
     objects.push(physicsIcon);
@@ -1722,7 +1722,7 @@ class GameScene extends UIScene {
       drawPhysicsToggle();
     }, () => this._menuActive && !!this._geodeLoaderMenu && activeTab === tabActive);
     const friendsRowY = physicsRowY + 91;
-    const friendsIcon = this.add.image(modsListFillLeft + 20, friendsRowY, "friendsModLogo")
+    const friendsIcon = this.add.image(modsListFillLeft + 46, friendsRowY, "friendsModLogo")
       .setScrollFactor(0).setDepth(203).setOrigin(0.5).setDisplaySize(52, 52);
     objects.push(friendsIcon);
     installedTabObjects.push(friendsIcon);
