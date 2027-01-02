@@ -47,7 +47,13 @@
   }
 
   function attachPhysics(scene) {
-    if (scene._wdCreatorPhysics?.active) return;
+    // Rebuild bodies from the current menu each time it opens. The old
+    // objects are destroyed when the creator closes, so reusing them breaks
+    // dragging after the first open.
+    if (scene._wdCreatorPhysics?.active) {
+      scene._wdCreatorPhysics.cleanup?.();
+      scene._wdCreatorPhysics = null;
+    }
 
     const buttons = getCreatorButtons(scene);
     if (!buttons.length) return;
@@ -87,22 +93,28 @@
     };
 
     const pointerDown = pointer => {
-      if (!scene._creatorMenuOpen || !state.active) return;
-      const b = hitBody(pointer.worldX, pointer.worldY);
+      if (!scene._creatorMenuOpen || !state.active || !window.WD_CREATOR_PHYSICS?.dragEnabled) return;
+      // Creator menu buttons are screen-space UI, so use screen coordinates.
+      const px = pointer.x, py = pointer.y;
+      const b = hitBody(px, py);
       if (!b) return;
       state.drag = {
         body: b,
-        offsetX: b.x - pointer.worldX,
-        offsetY: b.y - pointer.worldY
+        offsetX: b.x - px,
+        offsetY: b.y - py
       };
       b.vx = b.vy = b.angularVelocity = 0;
+      b.node.setPosition(b.x, b.y);
     };
     const pointerMove = pointer => {
       if (!state.drag) return;
       const b = state.drag.body;
-      b.x = pointer.worldX + state.drag.offsetX;
-      b.y = pointer.worldY + state.drag.offsetY;
+      b.x = pointer.x + state.drag.offsetX;
+      b.y = pointer.y + state.drag.offsetY;
       b.vx = b.vy = 0;
+      // Update the sprite in the pointer event itself so it tracks the cursor
+      // without waiting for the next physics tick.
+      if (b.node?.active) b.node.setPosition(b.x, b.y);
     };
     const pointerUp = () => { state.drag = null; };
 
@@ -219,8 +231,20 @@
   }
 
   let enabled = localStorage.getItem("wd_creatorPhysicsEnabled") === "true";
+  let dragEnabled = localStorage.getItem("wd_creatorPhysicsDragEnabled") !== "false";
   window.WD_CREATOR_PHYSICS = {
     get enabled() { return enabled; },
+    get dragEnabled() { return dragEnabled; },
+    setDragEnabled(value) {
+      dragEnabled = !!value;
+      localStorage.setItem("wd_creatorPhysicsDragEnabled", String(dragEnabled));
+      for (const scene of activeScenes) {
+        if (scene?._wdCreatorPhysics?.drag) {
+          scene._wdCreatorPhysics.drag = null;
+        }
+      }
+      return dragEnabled;
+    },
     setEnabled(value) {
       enabled = !!value;
       localStorage.setItem("wd_creatorPhysicsEnabled", String(enabled));
