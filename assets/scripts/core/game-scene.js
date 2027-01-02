@@ -1825,6 +1825,8 @@ class GameScene extends UIScene {
     installedViewport.fillRect(modsListFillLeft, installedViewportTop,
       modsListFillWidth, installedViewportBottom - installedViewportTop);
     const installedMask = installedViewport.createGeometryMask();
+    // Geometry-mask source graphics must not be rendered as a visible white rectangle.
+    installedViewport.setVisible(false);
     for (const item of installedTabObjects) item.setMask(installedMask);
     modRowShade.setMask(installedMask);
     installedTabObjects.push(modRowShade);
