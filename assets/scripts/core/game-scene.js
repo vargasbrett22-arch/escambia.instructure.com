@@ -1479,7 +1479,7 @@ class GameScene extends UIScene {
     objects.push(insideFillLabel);
 
     const insideFillBtn = this.add.image(insideFillLeft + insideFillWidth + 38,
-      insideFillBottom - insideFillHeight / 2, "geodeGJButton02")
+      insideFillBottom - insideFillHeight / 2, "geodeGJButton01")
       .setScrollFactor(0).setDepth(204).setOrigin(0.5).setScale(0.20).setInteractive();
     objects.push(insideFillBtn);
 
